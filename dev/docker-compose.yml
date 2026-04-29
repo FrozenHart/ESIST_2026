@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: esist-postgres-dev
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - esist-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  esist-postgres-data:
