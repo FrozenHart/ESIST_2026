@@ -35,6 +35,7 @@ CREATE TABLE biometric_record (
   measure_ANC NUMERIC,
   estimated_weight NUMERIC,
   estimated_volume NUMERIC,
+  image_key TEXT,
   capture_timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (cow_uuid) REFERENCES cow(cow_uuid) ON DELETE CASCADE ON UPDATE CASCADE,
   CHECK (capture_timestamp <= CURRENT_TIMESTAMP),
