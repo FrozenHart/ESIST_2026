@@ -27,6 +27,7 @@ CREATE TABLE biometric_record (
   measure_ANC REAL,
   estimated_weight REAL,
   estimated_volume REAL,
+  image_path TEXT,
   capture_timestamp TEXT NOT NULL DEFAULT (datetime('now')),
   sync_status TEXT NOT NULL DEFAULT 'PENDING',
   FOREIGN KEY (cow_uuid) REFERENCES cow(cow_uuid) ON DELETE CASCADE ON UPDATE CASCADE,

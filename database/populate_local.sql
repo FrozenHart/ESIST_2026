@@ -23,11 +23,12 @@ INSERT INTO biometric_record (
   measure_ANC,
   estimated_weight,
   estimated_volume,
+  image_path,
   capture_timestamp,
   sync_status
 )
 VALUES
-  ('rec-001', 'cow-001', 10.5, 12.1, 9.8, 11.0, 7.2, 8.3, 1.2, 450.0, 320.0, datetime('now'), 'PENDING'),
-  ('rec-002', 'cow-001', 10.8, 12.4, 9.9, 11.2, 7.1, 8.0, NULL, 452.0, 321.0, datetime('now'), 'SYNCED'),
-  ('rec-003', 'cow-002', 9.7, 11.9, 9.5, 10.7, 6.8, 7.9, 1.1, 430.0, 310.0, datetime('now'), 'PENDING'),
-  ('rec-004', 'cow-003', 11.2, 13.0, 10.4, 11.8, 7.5, 8.7, 1.3, 470.0, 335.0, datetime('now'), 'PENDING');
+  ('rec-001', 'cow-001', 10.5, 12.1, 9.8, 11.0, 7.2, 8.3, 1.2, 450.0, 320.0, '/data/user/0/app.cache/records/rec-001.jpg', datetime('now'), 'PENDING'),
+  ('rec-002', 'cow-001', 10.8, 12.4, 9.9, 11.2, 7.1, 8.0, NULL, 452.0, 321.0, '/data/user/0/app.cache/records/rec-002.jpg', datetime('now'), 'SYNCED'),
+  ('rec-003', 'cow-002', 9.7, 11.9, 9.5, 10.7, 6.8, 7.9, 1.1, 430.0, 310.0, '/data/user/0/app.cache/records/rec-003.jpg', datetime('now'), 'PENDING'),
+  ('rec-004', 'cow-003', 11.2, 13.0, 10.4, 11.8, 7.5, 8.7, 1.3, 470.0, 335.0, '/data/user/0/app.cache/records/rec-004.jpg', datetime('now'), 'PENDING');

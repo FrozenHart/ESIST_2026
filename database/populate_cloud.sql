@@ -26,10 +26,11 @@ INSERT INTO biometric_record (
   measure_ANC,
   estimated_weight,
   estimated_volume,
+  image_key,
   capture_timestamp
 )
 VALUES
-  ('rec-001', 'cow-001', 10.5, 12.1, 9.8, 11.0, 7.2, 8.3, 1.2, 450.0, 320.0, CURRENT_TIMESTAMP),
-  ('rec-002', 'cow-001', 10.8, 12.4, 9.9, 11.2, 7.1, 8.0, NULL, 452.0, 321.0, CURRENT_TIMESTAMP),
-  ('rec-003', 'cow-002', 9.7, 11.9, 9.5, 10.7, 6.8, 7.9, 1.1, 430.0, 310.0, CURRENT_TIMESTAMP),
-  ('rec-004', 'cow-003', 11.2, 13.0, 10.4, 11.8, 7.5, 8.7, 1.3, 470.0, 335.0, CURRENT_TIMESTAMP);
+  ('rec-001', 'cow-001', 10.5, 12.1, 9.8, 11.0, 7.2, 8.3, 1.2, 450.0, 320.0, 'r2://client-a/records/rec-001.jpg', CURRENT_TIMESTAMP),
+  ('rec-002', 'cow-001', 10.8, 12.4, 9.9, 11.2, 7.1, 8.0, NULL, 452.0, 321.0, 'r2://client-a/records/rec-002.jpg', CURRENT_TIMESTAMP),
+  ('rec-003', 'cow-002', 9.7, 11.9, 9.5, 10.7, 6.8, 7.9, 1.1, 430.0, 310.0, 'r2://client-b/records/rec-003.jpg', CURRENT_TIMESTAMP),
+  ('rec-004', 'cow-003', 11.2, 13.0, 10.4, 11.8, 7.5, 8.7, 1.3, 470.0, 335.0, 'r2://client-b/records/rec-004.jpg', CURRENT_TIMESTAMP);
