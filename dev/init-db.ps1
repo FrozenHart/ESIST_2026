@@ -25,9 +25,9 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "Applying schema: $SchemaFile"
-docker exec -i $ContainerName psql -U $DbUser -d $DbName < $SchemaFile
+Get-Content -Raw $SchemaFile | docker exec -i $ContainerName psql -U $DbUser -d $DbName
 
 Write-Host "Applying seed data: $SeedFile"
-docker exec -i $ContainerName psql -U $DbUser -d $DbName < $SeedFile
+Get-Content -Raw $SeedFile | docker exec -i $ContainerName psql -U $DbUser -d $DbName
 
 Write-Host "Done."

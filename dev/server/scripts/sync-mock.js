@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const apiBase = process.env.API_BASE || "http://localhost:3000";
+const apiBase = process.env.API_BASE || "http://127.0.0.1:3000";
 const imagePath = process.env.IMAGE_PATH || path.join(__dirname, "sample.jpg");
 
 async function main() {
@@ -13,7 +13,7 @@ async function main() {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      cow_uuid: "cow-1",
+      cow_uuid: process.env.COW_UUID || "cow-001",
       measure_a1: 1,
       measure_a2: 2,
       measure_a3: 3,
@@ -33,7 +33,8 @@ async function main() {
   const form = new FormData();
   const buffer = fs.readFileSync(imagePath);
   const filename = path.basename(imagePath);
-  form.append("file", new Blob([buffer]), filename);
+  const file = new File([buffer], filename, { type: "image/jpeg" });
+  form.append("file", file);
 
   const uploadRes = await fetch(`${apiBase}/records/${recordId}/image`, {
     method: "POST",
