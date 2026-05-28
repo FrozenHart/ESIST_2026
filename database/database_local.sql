@@ -1,9 +1,30 @@
 PRAGMA foreign_keys = ON;
 
+CREATE TABLE users (
+  uid TEXT PRIMARY KEY,
+  name TEXT,
+  email TEXT NOT NULL UNIQUE,
+  role TEXT NOT NULL DEFAULT 'criador',
+  CHECK (role IN ('criador', 'tecnico'))
+);
+
 CREATE TABLE farm (
   farm_uuid TEXT PRIMARY KEY,
+  ownerUid TEXT NOT NULL,
   farm_name TEXT NOT NULL,
-  location TEXT
+  location TEXT,
+  access_code TEXT UNIQUE,
+  access_code_expires_at TEXT,
+  FOREIGN KEY (ownerUid) REFERENCES users(uid) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE farm_access (
+  farm_uuid TEXT NOT NULL,
+  tecnico_uid TEXT NOT NULL,
+  granted_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (farm_uuid, tecnico_uid),
+  FOREIGN KEY (farm_uuid) REFERENCES farm(farm_uuid) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (tecnico_uid) REFERENCES users(uid) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
 CREATE TABLE cow (
@@ -41,6 +62,7 @@ CREATE TABLE biometric_record (
 
 CREATE INDEX idx_cow_farm_uuid ON cow(farm_uuid);
 CREATE INDEX idx_biometric_record_cow_uuid ON biometric_record(cow_uuid);
+CREATE INDEX idx_farm_access_tecnico_uid ON farm_access(tecnico_uid);
 
 CREATE TRIGGER trg_biometric_record_set_pending
 AFTER UPDATE OF
