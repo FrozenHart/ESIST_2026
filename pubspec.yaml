@@ -16,11 +16,23 @@ dependencies:
   fl_chart: ^0.70.2
   google_fonts: ^6.2.1
   intl: ^0.20.2
+  # Local SQLite database (mirrors the cloud schema — see README.md)
+  sqflite: ^2.4.1
+  # Pure-Dart SQLite interfaces (Database, ConflictAlgorithm) used by the
+  # repositories/schema so the data layer stays Flutter-free and testable.
+  sqflite_common: ^2.5.0
+  path: ^1.9.0
+  # API client transport for cloud sync
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  # Runs the SQLite database on the host VM during `flutter test`
+  sqflite_common_ffi: ^2.3.4
+  # Lets the Flutter-free unit tests (conflict resolver, sync engine) run under `dart test`
+  test: ^1.25.0
 
 flutter:
   uses-material-design: true

@@ -6,20 +6,33 @@ import '../widgets/sync_status_card.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/secondary_button.dart';
 
-class DashboardScreen extends StatelessWidget {
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // README: sync is automatic — try to flush pending records when the app opens.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<CaptureProvider>().syncAll();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cp = context.watch<CaptureProvider>();
-    final pending = cp.pendingSyncCount;
     final today = cp.todaysCaptures;
 
     return Scaffold(
       body: Column(
         children: [
-          _buildHeader(context, isDark, pending),
+          _buildHeader(context, isDark, cp),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -50,7 +63,7 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(BuildContext ctx, bool isDark, int pending) {
+  Widget _buildHeader(BuildContext ctx, bool isDark, CaptureProvider cp) {
     return Container(
       decoration: BoxDecoration(
         color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
@@ -72,7 +85,12 @@ class DashboardScreen extends StatelessWidget {
                   _hdrBtn(ctx, Icons.settings, isDark, () => Navigator.of(ctx).pushNamed('/settings')),
                 ],
               ),
-              SyncStatusCard(pendingCount: pending),
+              SyncStatusCard(
+                pendingCount: cp.pendingSyncCount,
+                isSyncing: cp.isSyncing,
+                lastSyncAt: cp.lastSyncAt,
+                onTap: () => cp.syncAll(),
+              ),
             ],
           ),
         ),
