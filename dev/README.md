@@ -75,14 +75,14 @@ docker compose --env-file dev/.env -f dev/docker-compose.yml down
 ```
 
 ## Services and Ports
-- Postgres: `localhost:5432`
+- Postgres: `localhost:5433`
 - MinIO API: `localhost:9000`
 - MinIO Console: `localhost:9001`
 - API: `localhost:3000`
 
 ## Connection Details (Android Emulator)
 - Host: 10.0.2.2
-- Port: 5432
+- Port: 5433
 - Database: esist_dev
 - User: esist
 - Password: esist_dev_pw
@@ -164,18 +164,16 @@ curl "http://localhost:3000/sync/pull?since=2026-01-01T00:00:00Z&limit=200&datas
 Run a quick end-to-end check (record + image upload + fetch):
 
 ```bash
-docker exec -it esist-api-dev npm run sync-mock
-```
-
-Before running, replace the placeholder image with a real file:
-
-```bash
-copy /y "path\to\image.jpg" "dev\server\scripts\sample.jpg"
+docker exec esist-api-dev npm run sync-mock
 ```
 
 Optional env vars:
-- `API_BASE` (default: http://localhost:3000)
+- `API_BASE` (default: http://127.0.0.1:3000)
 - `IMAGE_PATH` (default: dev/server/scripts/sample.jpg)
+- `COW_UUID` (default: cow-001)
+
+## Bucket
+MinIO bucket: `percison-livestock-app`
 
 ## Local SQLite Notes
 - Schema: `database/database_local.sql`
