@@ -1,6 +1,6 @@
 # App Tests (local DB + API sync)
 
-How to run the tests for the Flutter app described in the root [`README.md`](../README.md).
+How to run the tests for the Flutter app described in `pubspec.yaml`.
 
 ## What is covered
 
@@ -11,12 +11,7 @@ How to run the tests for the Flutter app described in the root [`README.md`](../
 | `test/data/cow_repository_test.dart` | The real SQLite schema + a repository (`getCowsByFarm`, PENDING stamping) on an in-memory database. | `sqflite_common_ffi` |
 | `test/widget_test.dart` | The `SyncStatusCard` front-end component (pending / synced / syncing states). | Flutter |
 
-The data layer is deliberately split so the sync engine and repositories don't depend on
-the Flutter-coupled `sqflite` plugin — they use the pure-Dart `sqflite_common` interfaces and
-the Flutter-free `lib/data/local/{table_spec,schema}.dart`. That keeps the sync logic unit
-testable on the Dart VM.
-
-## Run everything (Flutter)
+## Run
 
 ```bash
 flutter pub get
