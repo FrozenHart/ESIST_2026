@@ -2,8 +2,10 @@ CREATE TABLE users (
   uid TEXT PRIMARY KEY,
   name TEXT,
   email TEXT NOT NULL UNIQUE,
+  role TEXT NOT NULL DEFAULT 'criador',
   create_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CHECK (create_at <= CURRENT_TIMESTAMP)
+  CHECK (create_at <= CURRENT_TIMESTAMP),
+  CHECK (role IN ('criador', 'tecnico'))
 );
 
 CREATE TABLE farm (
@@ -11,7 +13,18 @@ CREATE TABLE farm (
   ownerUid TEXT NOT NULL,
   farm_name TEXT NOT NULL,
   location TEXT,
+  access_code TEXT UNIQUE,
+  access_code_expires_at TIMESTAMP,
   FOREIGN KEY (ownerUid) REFERENCES users(uid) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE farm_access (
+  farm_uuid TEXT NOT NULL,
+  tecnico_uid TEXT NOT NULL,
+  granted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (farm_uuid, tecnico_uid),
+  FOREIGN KEY (farm_uuid) REFERENCES farm(farm_uuid) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (tecnico_uid) REFERENCES users(uid) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
 CREATE TABLE cow (
@@ -46,5 +59,6 @@ CREATE TABLE biometric_record (
 );
 
 CREATE INDEX idx_farm_owner_uid ON farm(ownerUid);
+CREATE INDEX idx_farm_access_tecnico_uid ON farm_access(tecnico_uid);
 CREATE INDEX idx_cow_farm_uuid ON cow(farm_uuid);
 CREATE INDEX idx_biometric_record_cow_uuid ON biometric_record(cow_uuid);

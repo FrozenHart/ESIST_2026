@@ -1,9 +1,19 @@
 PRAGMA foreign_keys = ON;
 
-INSERT INTO farm (farm_uuid, farm_name, location)
+INSERT INTO users (uid, name, email, role)
 VALUES
-  ('farm-001', 'Green Valley', 'North Ridge'),
-  ('farm-002', 'Sunnybrook', 'East Plain');
+  ('user-001', 'Ana Silva', 'ana.silva@example.com', 'criador'),
+  ('user-002', 'Rui Costa', 'rui.costa@example.com', 'criador'),
+  ('tech-001', 'Eva Santos', 'eva.santos@example.com', 'tecnico');
+
+INSERT INTO farm (farm_uuid, ownerUid, farm_name, location, access_code, access_code_expires_at)
+VALUES
+  ('farm-001', 'user-001', 'Green Valley', 'North Ridge', 'GV-ACCESS-001', datetime('now', '+30 days')),
+  ('farm-002', 'user-002', 'Sunnybrook', 'East Plain', 'SB-ACCESS-002', datetime('now', '+30 days'));
+
+INSERT INTO farm_access (farm_uuid, tecnico_uid)
+VALUES
+  ('farm-001', 'tech-001');
 
 INSERT INTO cow (cow_uuid, farm_uuid, breed, date_registered)
 VALUES
