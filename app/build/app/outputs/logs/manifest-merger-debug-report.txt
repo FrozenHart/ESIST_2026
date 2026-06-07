@@ -1,0 +1,383 @@
+-- Merging decision tree log ---
+application
+INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\main\AndroidManifest.xml:2:5-33:19
+INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+MERGED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:5-32:19
+MERGED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:5-32:19
+MERGED from [androidx.window:window:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\881ea24aa7a927138a9ee97cb0a575a5\transformed\window-1.2.0\AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.window:window:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\881ea24aa7a927138a9ee97cb0a575a5\transformed\window-1.2.0\AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ad9c241a934d1092595d007998358bdd\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ad9c241a934d1092595d007998358bdd\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f6ffa93e276b072bb7f168b96152c77c\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f6ffa93e276b072bb7f168b96152c77c\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+	android:extractNativeLibs
+		INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:28:18-86
+	android:name
+		INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\main\AndroidManifest.xml
+manifest
+ADDED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\main\AndroidManifest.xml:1:1-45:12
+MERGED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\main\AndroidManifest.xml:1:1-45:12
+INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml:1:1-7:12
+INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml:1:1-7:12
+INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml:1:1-7:12
+MERGED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-34:12
+MERGED from [:flutter_plugin_android_lifecycle] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\flutter_plugin_android_lifecycle\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:jni_flutter] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\jni_flutter\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:jni] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\jni\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:shared_preferences_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\shared_preferences_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:sqflite_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\sqflite_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.preference:preference:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6765e4ba617a7c833756fd91ca26cefb\transformed\preference-1.2.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.recyclerview:recyclerview:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\40be290fcc04cd5c7e5f9518e2c46815\transformed\recyclerview-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6d247f2536c4ecacd30b827c971a8dfc\transformed\legacy-support-core-ui-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d84b76dd4fec4ea54af5715fdf8f7063\transformed\slidingpanelayout-1.2.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.window:window:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\881ea24aa7a927138a9ee97cb0a575a5\transformed\window-1.2.0\AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.window:window-java:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\369722326505418b4f4ba64b2c9bc2dc\transformed\window-java-1.2.0\AndroidManifest.xml:17:1-21:12
+MERGED from [androidx.appcompat:appcompat:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\9879f4aca419f39599370042e70581bf\transformed\appcompat-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.fragment:fragment-ktx:1.7.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\7572dc3638e4ccc692a7589b73caf98e\transformed\fragment-ktx-1.7.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.fragment:fragment:1.7.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\2fe15869618166bec7a4ebb0858e4b32\transformed\fragment-1.7.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.12.4] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\bb432d53e83b10e12992bbec606721ba\transformed\activity-ktx-1.12.4\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity:1.12.4] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b5bb82cf232603a836444b34cd6e8ee0\transformed\activity-1.12.4\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6a41cbeb3a53f68fde96280550bf6c42\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\3fa46e9e80756e66253ac75a89fd164f\transformed\loader-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\e7be435f8bc361df7b7904846969f1a0\transformed\lifecycle-livedata-2.7.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b02e0b663d8a5dad033ee37eb3ce4784\transformed\lifecycle-livedata-core-ktx-2.7.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b350f5d4ec07902e26cc4b1e733c12a2\transformed\lifecycle-viewmodel-ktx-2.7.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\886016080c11a082e49151cd164d3792\transformed\lifecycle-runtime-ktx-2.7.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d54ad035c1f629569e067ed1894debd8\transformed\lifecycle-livedata-core-2.7.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\7216c92066b9fd9cb789ef795de99a55\transformed\lifecycle-viewmodel-2.7.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\756c4c197422ce054e37d79232ddfce6\transformed\lifecycle-runtime-2.7.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\3d8b179698321a86b5962b490e00ccfd\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\88647196459bff19e1193266ba5f15b4\transformed\savedstate-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ab0fe86dedc966284746ef622548a264\transformed\lifecycle-viewmodel-savedstate-2.7.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core-ktx:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ca49c63d5043017fe9e5cee8ff1848b3\transformed\core-ktx-1.18.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1fd114032d2770385df00ee7e12a85e0\transformed\viewpager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.appcompat:appcompat-resources:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\af713b7a0e86ea9123663b8fb47f9528\transformed\appcompat-resources-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\97d3a322ec5898dbd8ea2f4067b29355\transformed\drawerlayout-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0d24aed029183fd5e2270d3eb485f1b7\transformed\coordinatorlayout-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c901b860ff4d659b9cce7d7ecee47589\transformed\customview-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.transition:transition:1.4.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\79708c3c2399c085230e700765294a23\transformed\transition-1.4.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\2e15f6748d7d6f089f96b9052804b1f0\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f0088c0f7127bcc425f9d4b9347acb9d\transformed\vectordrawable-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d2c235defb73fb1041113da11815a8af\transformed\swiperefreshlayout-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c5fe20554f922447ac037b8632d6b14b\transformed\asynclayoutinflater-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\fff60932e02bf0085edd750f4e9d40e2\transformed\exifinterface-1.4.2\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ad9c241a934d1092595d007998358bdd\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\cece08bff07c35b6f70227ba6bc4396f\transformed\tracing-1.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b4160516cbaa16a2a7b1e49915741559\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f6ffa93e276b072bb7f168b96152c77c\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.datastore:datastore-preferences-core-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c8329aa59348c31f6eea28d5d1e8ce7e\transformed\datastore-preferences-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-core-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0311053e620e87e4808ed0760ab2295f\transformed\datastore-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\328b06403eb29d91054c1b57383206e0\transformed\datastore-preferences-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.datastore:datastore-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\429678db2ba6a0bc8487cc59fccbe5ff\transformed\datastore-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\bc0a09b67d60222cc0858eff81b9e0e4\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.2] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\a914996b5ff1434edbf22093e6318b0e\transformed\navigationevent\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\176d5fc1bd487c9717805b88610e9a23\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.window.extensions.core:core:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\59b4fbf708338da6bb07a53ed096e96e\transformed\core-1.0.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c0f78066f08e40c0eec52f45fcc1f146\transformed\documentfile-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\e951aedc529a7c75aa5da67dac515051\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\29c1a8e0d26e9dfc4d942bd02add9089\transformed\print-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\4de366a0e43bd41a1fc4681ed45c547b\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\4869ad8a97f86b3cf781dfbe5635387d\transformed\core-viewtree-1.0.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0b6234c82efeb8148ccb60947a7db599\transformed\runtime-annotation\AndroidManifest.xml:2:1-7:12
+MERGED from [com.getkeepsafe.relinker:relinker:1.4.5] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f7e682816e13c470ac8c0663f0de1c08\transformed\relinker-1.4.5\AndroidManifest.xml:2:1-7:12
+	package
+		INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+	android:versionName
+		INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+	android:versionCode
+		INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\main\AndroidManifest.xml:1:11-69
+queries
+ADDED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\main\AndroidManifest.xml:39:5-44:15
+intent#action:name:android.intent.action.PROCESS_TEXT+data:mimeType:text/plain
+ADDED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\main\AndroidManifest.xml:40:9-43:18
+action#android.intent.action.PROCESS_TEXT
+ADDED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\main\AndroidManifest.xml:41:13-72
+	android:name
+		ADDED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\main\AndroidManifest.xml:41:21-70
+data
+ADDED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\main\AndroidManifest.xml:42:13-50
+	android:mimeType
+		ADDED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\main\AndroidManifest.xml:42:19-48
+uses-permission#android.permission.INTERNET
+ADDED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml:6:5-66
+	android:name
+		ADDED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml:6:22-64
+uses-sdk
+INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+MERGED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:6:5-44
+MERGED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:6:5-44
+MERGED from [:flutter_plugin_android_lifecycle] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\flutter_plugin_android_lifecycle\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:flutter_plugin_android_lifecycle] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\flutter_plugin_android_lifecycle\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:jni_flutter] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\jni_flutter\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:jni_flutter] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\jni_flutter\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:jni] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\jni\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:jni] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\jni\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:shared_preferences_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\shared_preferences_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:shared_preferences_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\shared_preferences_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:sqflite_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\sqflite_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:sqflite_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\sqflite_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [androidx.preference:preference:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6765e4ba617a7c833756fd91ca26cefb\transformed\preference-1.2.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.preference:preference:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6765e4ba617a7c833756fd91ca26cefb\transformed\preference-1.2.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.recyclerview:recyclerview:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\40be290fcc04cd5c7e5f9518e2c46815\transformed\recyclerview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\40be290fcc04cd5c7e5f9518e2c46815\transformed\recyclerview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6d247f2536c4ecacd30b827c971a8dfc\transformed\legacy-support-core-ui-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6d247f2536c4ecacd30b827c971a8dfc\transformed\legacy-support-core-ui-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d84b76dd4fec4ea54af5715fdf8f7063\transformed\slidingpanelayout-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d84b76dd4fec4ea54af5715fdf8f7063\transformed\slidingpanelayout-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.window:window:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\881ea24aa7a927138a9ee97cb0a575a5\transformed\window-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.window:window:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\881ea24aa7a927138a9ee97cb0a575a5\transformed\window-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.window:window-java:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\369722326505418b4f4ba64b2c9bc2dc\transformed\window-java-1.2.0\AndroidManifest.xml:19:5-44
+MERGED from [androidx.window:window-java:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\369722326505418b4f4ba64b2c9bc2dc\transformed\window-java-1.2.0\AndroidManifest.xml:19:5-44
+MERGED from [androidx.appcompat:appcompat:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\9879f4aca419f39599370042e70581bf\transformed\appcompat-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\9879f4aca419f39599370042e70581bf\transformed\appcompat-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment-ktx:1.7.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\7572dc3638e4ccc692a7589b73caf98e\transformed\fragment-ktx-1.7.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.fragment:fragment-ktx:1.7.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\7572dc3638e4ccc692a7589b73caf98e\transformed\fragment-ktx-1.7.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.fragment:fragment:1.7.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\2fe15869618166bec7a4ebb0858e4b32\transformed\fragment-1.7.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.fragment:fragment:1.7.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\2fe15869618166bec7a4ebb0858e4b32\transformed\fragment-1.7.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.12.4] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\bb432d53e83b10e12992bbec606721ba\transformed\activity-ktx-1.12.4\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.12.4] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\bb432d53e83b10e12992bbec606721ba\transformed\activity-ktx-1.12.4\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity:1.12.4] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b5bb82cf232603a836444b34cd6e8ee0\transformed\activity-1.12.4\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.12.4] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b5bb82cf232603a836444b34cd6e8ee0\transformed\activity-1.12.4\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6a41cbeb3a53f68fde96280550bf6c42\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6a41cbeb3a53f68fde96280550bf6c42\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\3fa46e9e80756e66253ac75a89fd164f\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\3fa46e9e80756e66253ac75a89fd164f\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\e7be435f8bc361df7b7904846969f1a0\transformed\lifecycle-livedata-2.7.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\e7be435f8bc361df7b7904846969f1a0\transformed\lifecycle-livedata-2.7.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b02e0b663d8a5dad033ee37eb3ce4784\transformed\lifecycle-livedata-core-ktx-2.7.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b02e0b663d8a5dad033ee37eb3ce4784\transformed\lifecycle-livedata-core-ktx-2.7.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b350f5d4ec07902e26cc4b1e733c12a2\transformed\lifecycle-viewmodel-ktx-2.7.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b350f5d4ec07902e26cc4b1e733c12a2\transformed\lifecycle-viewmodel-ktx-2.7.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\886016080c11a082e49151cd164d3792\transformed\lifecycle-runtime-ktx-2.7.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\886016080c11a082e49151cd164d3792\transformed\lifecycle-runtime-ktx-2.7.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d54ad035c1f629569e067ed1894debd8\transformed\lifecycle-livedata-core-2.7.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d54ad035c1f629569e067ed1894debd8\transformed\lifecycle-livedata-core-2.7.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\7216c92066b9fd9cb789ef795de99a55\transformed\lifecycle-viewmodel-2.7.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\7216c92066b9fd9cb789ef795de99a55\transformed\lifecycle-viewmodel-2.7.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\756c4c197422ce054e37d79232ddfce6\transformed\lifecycle-runtime-2.7.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\756c4c197422ce054e37d79232ddfce6\transformed\lifecycle-runtime-2.7.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\3d8b179698321a86b5962b490e00ccfd\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\3d8b179698321a86b5962b490e00ccfd\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\88647196459bff19e1193266ba5f15b4\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\88647196459bff19e1193266ba5f15b4\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ab0fe86dedc966284746ef622548a264\transformed\lifecycle-viewmodel-savedstate-2.7.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ab0fe86dedc966284746ef622548a264\transformed\lifecycle-viewmodel-savedstate-2.7.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core-ktx:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ca49c63d5043017fe9e5cee8ff1848b3\transformed\core-ktx-1.18.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ca49c63d5043017fe9e5cee8ff1848b3\transformed\core-ktx-1.18.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1fd114032d2770385df00ee7e12a85e0\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1fd114032d2770385df00ee7e12a85e0\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\af713b7a0e86ea9123663b8fb47f9528\transformed\appcompat-resources-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat-resources:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\af713b7a0e86ea9123663b8fb47f9528\transformed\appcompat-resources-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\97d3a322ec5898dbd8ea2f4067b29355\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\97d3a322ec5898dbd8ea2f4067b29355\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0d24aed029183fd5e2270d3eb485f1b7\transformed\coordinatorlayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0d24aed029183fd5e2270d3eb485f1b7\transformed\coordinatorlayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c901b860ff4d659b9cce7d7ecee47589\transformed\customview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c901b860ff4d659b9cce7d7ecee47589\transformed\customview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.4.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\79708c3c2399c085230e700765294a23\transformed\transition-1.4.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.4.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\79708c3c2399c085230e700765294a23\transformed\transition-1.4.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\2e15f6748d7d6f089f96b9052804b1f0\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\2e15f6748d7d6f089f96b9052804b1f0\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f0088c0f7127bcc425f9d4b9347acb9d\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f0088c0f7127bcc425f9d4b9347acb9d\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d2c235defb73fb1041113da11815a8af\transformed\swiperefreshlayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d2c235defb73fb1041113da11815a8af\transformed\swiperefreshlayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c5fe20554f922447ac037b8632d6b14b\transformed\asynclayoutinflater-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c5fe20554f922447ac037b8632d6b14b\transformed\asynclayoutinflater-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\fff60932e02bf0085edd750f4e9d40e2\transformed\exifinterface-1.4.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\fff60932e02bf0085edd750f4e9d40e2\transformed\exifinterface-1.4.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ad9c241a934d1092595d007998358bdd\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ad9c241a934d1092595d007998358bdd\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\cece08bff07c35b6f70227ba6bc4396f\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\cece08bff07c35b6f70227ba6bc4396f\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b4160516cbaa16a2a7b1e49915741559\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\b4160516cbaa16a2a7b1e49915741559\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f6ffa93e276b072bb7f168b96152c77c\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f6ffa93e276b072bb7f168b96152c77c\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.datastore:datastore-preferences-core-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c8329aa59348c31f6eea28d5d1e8ce7e\transformed\datastore-preferences-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-preferences-core-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c8329aa59348c31f6eea28d5d1e8ce7e\transformed\datastore-preferences-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0311053e620e87e4808ed0760ab2295f\transformed\datastore-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0311053e620e87e4808ed0760ab2295f\transformed\datastore-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\328b06403eb29d91054c1b57383206e0\transformed\datastore-preferences-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\328b06403eb29d91054c1b57383206e0\transformed\datastore-preferences-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\429678db2ba6a0bc8487cc59fccbe5ff\transformed\datastore-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-android:1.1.7] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\429678db2ba6a0bc8487cc59fccbe5ff\transformed\datastore-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\bc0a09b67d60222cc0858eff81b9e0e4\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\bc0a09b67d60222cc0858eff81b9e0e4\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.2] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\a914996b5ff1434edbf22093e6318b0e\transformed\navigationevent\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.2] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\a914996b5ff1434edbf22093e6318b0e\transformed\navigationevent\AndroidManifest.xml:5:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\176d5fc1bd487c9717805b88610e9a23\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\176d5fc1bd487c9717805b88610e9a23\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.window.extensions.core:core:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\59b4fbf708338da6bb07a53ed096e96e\transformed\core-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.window.extensions.core:core:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\59b4fbf708338da6bb07a53ed096e96e\transformed\core-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c0f78066f08e40c0eec52f45fcc1f146\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\c0f78066f08e40c0eec52f45fcc1f146\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\e951aedc529a7c75aa5da67dac515051\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\e951aedc529a7c75aa5da67dac515051\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\29c1a8e0d26e9dfc4d942bd02add9089\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\29c1a8e0d26e9dfc4d942bd02add9089\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\4de366a0e43bd41a1fc4681ed45c547b\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\4de366a0e43bd41a1fc4681ed45c547b\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\4869ad8a97f86b3cf781dfbe5635387d\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\4869ad8a97f86b3cf781dfbe5635387d\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0b6234c82efeb8148ccb60947a7db599\transformed\runtime-annotation\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0b6234c82efeb8148ccb60947a7db599\transformed\runtime-annotation\AndroidManifest.xml:5:5-44
+MERGED from [com.getkeepsafe.relinker:relinker:1.4.5] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f7e682816e13c470ac8c0663f0de1c08\transformed\relinker-1.4.5\AndroidManifest.xml:5:5-43
+MERGED from [com.getkeepsafe.relinker:relinker:1.4.5] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f7e682816e13c470ac8c0663f0de1c08\transformed\relinker-1.4.5\AndroidManifest.xml:5:5-43
+	android:targetSdkVersion
+		INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+provider#io.flutter.plugins.imagepicker.ImagePickerFileProvider
+ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:9:9-17:20
+	android:grantUriPermissions
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:13:13-47
+	android:authorities
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:11:13-74
+	android:exported
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:12:13-37
+	android:name
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:10:13-82
+meta-data#android.support.FILE_PROVIDER_PATHS
+ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:14:13-16:75
+	android:resource
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:16:17-72
+	android:name
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:15:17-67
+service#com.google.android.gms.metadata.ModuleDependencies
+ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:19:9-31:19
+	android:enabled
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:21:13-36
+	android:exported
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:22:13-37
+	tools:ignore
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:23:13-40
+	android:name
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:20:13-78
+intent-filter#action:name:com.google.android.gms.metadata.MODULE_DEPENDENCIES
+ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:24:13-26:29
+action#com.google.android.gms.metadata.MODULE_DEPENDENCIES
+ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:25:17-94
+	android:name
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:25:25-91
+meta-data#photopicker_activity:0:required
+ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:28:13-30:36
+	android:value
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:30:17-33
+	android:name
+		ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:29:17-63
+uses-library#androidx.window.extensions
+ADDED from [androidx.window:window:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\881ea24aa7a927138a9ee97cb0a575a5\transformed\window-1.2.0\AndroidManifest.xml:23:9-25:40
+	android:required
+		ADDED from [androidx.window:window:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\881ea24aa7a927138a9ee97cb0a575a5\transformed\window-1.2.0\AndroidManifest.xml:25:13-37
+	android:name
+		ADDED from [androidx.window:window:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\881ea24aa7a927138a9ee97cb0a575a5\transformed\window-1.2.0\AndroidManifest.xml:24:13-54
+uses-library#androidx.window.sidecar
+ADDED from [androidx.window:window:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\881ea24aa7a927138a9ee97cb0a575a5\transformed\window-1.2.0\AndroidManifest.xml:26:9-28:40
+	android:required
+		ADDED from [androidx.window:window:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\881ea24aa7a927138a9ee97cb0a575a5\transformed\window-1.2.0\AndroidManifest.xml:28:13-37
+	android:name
+		ADDED from [androidx.window:window:1.2.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\881ea24aa7a927138a9ee97cb0a575a5\transformed\window-1.2.0\AndroidManifest.xml:27:13-51
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ad9c241a934d1092595d007998358bdd\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ad9c241a934d1092595d007998358bdd\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:25:13-67
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\d4be926f78485688fddbce6926bcc437\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:23:9-81
+permission#com.precision.livestock.precision_livestock.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:26:22-94
+uses-permission#com.precision.livestock.precision_livestock.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.18.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\8733ae474e3349c20835d2a645fb7562\transformed\core-1.18.0\AndroidManifest.xml:26:22-94
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\1d39b971987d0a6e959bee66e5a693f4\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92

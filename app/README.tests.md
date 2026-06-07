@@ -1,36 +1,51 @@
-# App Tests
+# App Tests (local DB + API sync)
 
-## Purpose
-Tests cover local database behavior and real API sync flow.
+How to run the tests for the Flutter app described in `pubspec.yaml`.
 
-## Requirements
-- Docker Desktop running
-- Dev stack up and seeded
+## What is covered
 
-## Start Dev Stack
-From repo root:
+| Test file | What it verifies | Runner |
+|-----------|------------------|--------|
+| `test/sync/conflict_resolver_test.dart` | Conflict resolution (README §Sync Flow step 3): newer `client_updated_at` wins, ties keep local, new rows are unioned. | pure Dart |
+| `test/sync/sync_service_test.dart` | The full sync engine against a fake `ApiClient` + in-memory store: push marks rows `SYNCED`, pull unions/merges cloud rows, `lastSyncAt` advances, images upload. | pure Dart |
+| `test/data/cow_repository_test.dart` | The real SQLite schema + a repository (`getCowsByFarm`, PENDING stamping) on an in-memory database. | `sqflite_common_ffi` |
+| `test/widget_test.dart` | The `SyncStatusCard` front-end component (pending / synced / syncing states). | Flutter |
 
-```bash
-docker compose --env-file dev/.env -f dev/docker-compose.yml up -d
-```
-
-## Reset Database (Option A - recommended)
-Remove the Postgres volume to apply the latest schema:
-
-```bash
-docker compose --env-file dev/.env -f dev/docker-compose.yml down -v
-docker compose --env-file dev/.env -f dev/docker-compose.yml up -d
-./dev/init-db.ps1
-```
-
-## Run App Tests
-From `app/`:
+## Run
 
 ```bash
 flutter pub get
 flutter test
 ```
 
-## Notes
-- The tests call the real API at `http://localhost:3000`.
-- If the API is not running, tests will fail with a connection error.
+## Run the Flutter-free unit tests on the Dart VM
+
+The conflict-resolver, sync-engine and repository tests need no Flutter engine, so they can run
+under the faster `dart test` (handy in CI or where the Flutter test engine is unavailable):
+
+```bash
+dart test test/sync test/data
+```
+
+## Real API sync
+
+By default the app talks to an in-memory **mock cloud** (`MockApiClient`) because no backend is
+deployed yet — this is controlled by `lib/config/api_config.dart`:
+
+```dart
+static const bool useMockApi = true;          // ← set to false to use the real backend
+static const String baseUrl = 'https://api.precision-livestock.example';
+```
+
+The real client (`HttpApiClient`) targets the endpoints from the root README:
+`POST /sync/push`, `GET /sync/pull`, `POST /records/:recordId/image`.
+
+To test against a live backend, set `useMockApi = false`, point `baseUrl` at the server, and
+exercise the flow from the UI (Definições → "Sincronizar agora") or wire an integration test
+that injects an `HttpApiClient` into `SyncService`.
+
+## Static analysis
+
+```bash
+dart analyze lib test     # or: flutter analyze
+```

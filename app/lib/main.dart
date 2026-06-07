@@ -1,11 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'config/theme.dart';
+import 'config/api_config.dart';
 import 'services/storage_service.dart';
+import 'data/local/app_database.dart';
+import 'data/migration.dart';
+import 'data/remote/api_client.dart';
+import 'data/remote/mock_api_client.dart';
+import 'data/remote/http_api_client.dart';
+import 'data/repositories/user_repository.dart';
+import 'data/repositories/farm_repository.dart';
+import 'data/repositories/cow_repository.dart';
+import 'data/repositories/record_repository.dart';
+import 'data/sync/sqflite_local_store.dart';
+import 'data/sync/sync_service.dart';
 import 'providers/theme_provider.dart';
 import 'providers/auth_provider.dart';
 import 'providers/animal_provider.dart';
 import 'providers/capture_provider.dart';
+import 'providers/farm_provider.dart';
 import 'screens/auth_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/animal_identification_screen.dart';
@@ -17,26 +30,80 @@ import 'screens/animal_profile_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/profile_screen.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Preferences + sync checkpoint.
   final storage = StorageService();
   await storage.init();
-  runApp(PrecisionLivestockApp(storage: storage));
+
+  // Local SQLite database (mirrors the cloud schema — README §Local Database).
+  final database = await AppDatabase.open();
+  // Bring any data saved by the pre-SQLite app into the new tables (runs once).
+  await migrateLegacyPrefs(database.db, storage);
+
+  final db = database.db;
+  final userRepo = UserRepository(db);
+  final farmRepo = FarmRepository(db);
+  final cowRepo = CowRepository(db);
+  final recordRepo = RecordRepository(db);
+
+  // Backend connection (README §Backend Connection). No server yet → mock cloud.
+  final ApiClient apiClient =
+      ApiConfig.useMockApi ? MockApiClient() : HttpApiClient(ApiConfig.baseUrl);
+  final syncService = SyncService(
+    store: SqfliteLocalStore(db),
+    api: apiClient,
+    checkpoint: storage,
+  );
+
+  runApp(PrecisionLivestockApp(
+    storage: storage,
+    database: database,
+    userRepo: userRepo,
+    farmRepo: farmRepo,
+    cowRepo: cowRepo,
+    recordRepo: recordRepo,
+    syncService: syncService,
+  ));
 }
 
 class PrecisionLivestockApp extends StatelessWidget {
   final StorageService storage;
-  const PrecisionLivestockApp({super.key, required this.storage});
+  final AppDatabase database;
+  final UserRepository userRepo;
+  final FarmRepository farmRepo;
+  final CowRepository cowRepo;
+  final RecordRepository recordRepo;
+  final SyncService syncService;
+
+  const PrecisionLivestockApp({
+    super.key,
+    required this.storage,
+    required this.database,
+    required this.userRepo,
+    required this.farmRepo,
+    required this.cowRepo,
+    required this.recordRepo,
+    required this.syncService,
+  });
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         Provider<StorageService>.value(value: storage),
+        Provider<AppDatabase>.value(value: database),
         ChangeNotifierProvider(create: (_) => ThemeProvider(storage)),
-        ChangeNotifierProvider(create: (_) => AuthProvider(storage)),
-        ChangeNotifierProvider(create: (_) => AnimalProvider(storage)),
-        ChangeNotifierProvider(create: (_) => CaptureProvider(storage)),
+        ChangeNotifierProvider(create: (_) => AuthProvider(userRepo, storage)),
+        ChangeNotifierProvider(create: (_) => AnimalProvider(cowRepo)),
+        ChangeNotifierProvider(create: (_) => CaptureProvider(recordRepo, syncService)),
+        // Farms depend on who is logged in — reload when the session changes.
+        ChangeNotifierProxyProvider<AuthProvider, FarmProvider>(
+          create: (_) => FarmProvider(farmRepo),
+          update: (_, auth, previous) =>
+              (previous ?? FarmProvider(farmRepo))..bindUser(auth.currentUser),
+        ),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, _) {

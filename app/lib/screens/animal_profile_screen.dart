@@ -7,7 +7,6 @@ import 'package:fl_chart/fl_chart.dart';
 import '../config/theme.dart';
 import '../providers/animal_provider.dart';
 import '../providers/capture_provider.dart';
-import '../models/landmark.dart';
 import '../widgets/landmark_dot.dart';
 
 class AnimalProfileScreen extends StatefulWidget {

@@ -1,10 +1,9 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../config/theme.dart';
 import '../models/location.dart';
 import '../providers/auth_provider.dart';
-import '../services/storage_service.dart';
+import '../providers/farm_provider.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -13,15 +12,8 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  List<FarmLocation> _locations = [];
   final _newLocController = TextEditingController();
   final _accessCodeController = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-    _loadLocations();
-  }
 
   @override
   void dispose() {
@@ -30,32 +22,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.dispose();
   }
 
-  void _loadLocations() {
-    final user = context.read<AuthProvider>().currentUser;
-    if (user != null) {
-      setState(() => _locations = context.read<StorageService>().getUserLocations(user));
-    }
-  }
-
   void _addLocation() async {
     final name = _newLocController.text.trim();
     if (name.isEmpty) return;
-    final user = context.read<AuthProvider>().currentUser!;
-    final storage = context.read<StorageService>();
-    final code = Random().nextInt(1000000).toRadixString(36).toUpperCase().padLeft(6, '0').substring(0, 6);
-    await storage.saveLocation(FarmLocation(id: 'loc-${DateTime.now().millisecondsSinceEpoch}', name: name, criadorId: user.id, accessCode: code));
+    await context.read<FarmProvider>().addLocation(name);
     _newLocController.clear();
-    _loadLocations();
   }
 
   void _deleteLocation(String id) async {
-    await context.read<StorageService>().deleteLocation(id);
-    _loadLocations();
+    await context.read<FarmProvider>().deleteLocation(id);
   }
 
   void _renameLocation(FarmLocation loc) async {
     final controller = TextEditingController(text: loc.name);
-    final storage = context.read<StorageService>();
     final result = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -68,25 +47,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
     if (result != null && result.trim().isNotEmpty) {
-      await storage.saveLocation(loc.copyWith(name: result.trim()));
-      _loadLocations();
+      if (!mounted) return;
+      await context.read<FarmProvider>().renameLocation(loc, result.trim());
     }
   }
 
   void _addAccess() async {
     final code = _accessCodeController.text.trim().toUpperCase();
     if (code.isEmpty) return;
-    final user = context.read<AuthProvider>().currentUser!;
-    final storage = context.read<StorageService>();
-    final allLocs = storage.getLocations();
-    final loc = allLocs.where((l) => l.accessCode == code).firstOrNull;
-    if (loc != null) {
-      await storage.addAccess(user.id, loc.id);
+    final ok = await context.read<FarmProvider>().addAccessByCode(code);
+    if (!mounted) return;
+    if (ok) {
       _accessCodeController.clear();
-      _loadLocations();
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Acesso adicionado com sucesso!'), behavior: SnackBarBehavior.floating));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Acesso adicionado com sucesso!'), behavior: SnackBarBehavior.floating));
     } else {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Código inválido.'), behavior: SnackBarBehavior.floating));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Código inválido.'), behavior: SnackBarBehavior.floating));
     }
   }
 
@@ -95,6 +70,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final user = context.watch<AuthProvider>().currentUser;
     if (user == null) return const SizedBox();
+    final locations = context.watch<FarmProvider>().locations;
 
     return Scaffold(
       body: Column(
@@ -124,9 +100,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Text('Locais de Exploração', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? AppTheme.darkTextPrimary : AppTheme.lightTextPrimary)),
                 ]),
                 const SizedBox(height: 12),
-                if (_locations.isEmpty)
+                if (locations.isEmpty)
                   Padding(padding: const EdgeInsets.symmetric(vertical: 16), child: Center(child: Text('Nenhum local disponível.', style: TextStyle(color: isDark ? const Color(0xFF71717A) : const Color(0xFF9CA3AF))))),
-                ..._locations.map((loc) => Container(
+                ...locations.map((loc) => Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface, borderRadius: BorderRadius.circular(12), border: Border.all(color: isDark ? AppTheme.darkCardBorder : AppTheme.lightCardBorder, width: 2)),

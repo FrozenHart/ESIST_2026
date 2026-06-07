@@ -5,8 +5,7 @@ import '../config/constants.dart';
 import '../models/animal.dart';
 import '../models/location.dart';
 import '../providers/animal_provider.dart';
-import '../providers/auth_provider.dart';
-import '../services/storage_service.dart';
+import '../providers/farm_provider.dart';
 
 class RegisterAnimalScreen extends StatefulWidget {
   const RegisterAnimalScreen({super.key});
@@ -19,16 +18,14 @@ class _RegisterAnimalScreenState extends State<RegisterAnimalScreen> {
   String _gender = '';
   String _breed = '';
   String _location = '';
-  List<FarmLocation> _locations = [];
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final user = context.read<AuthProvider>().currentUser;
-    if (user != null) {
-      final storage = context.read<StorageService>();
-      _locations = storage.getUserLocations(user);
-      if (_locations.isNotEmpty && _location.isEmpty) _location = _locations.first.name;
+    // Default to the user's first farm (locations come from FarmProvider / SQLite).
+    final locations = context.read<FarmProvider>().locations;
+    if (locations.isNotEmpty && _location.isEmpty) {
+      _location = locations.first.name;
     }
   }
 
@@ -38,7 +35,24 @@ class _RegisterAnimalScreenState extends State<RegisterAnimalScreen> {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Por favor, preencha todos os campos.'), behavior: SnackBarBehavior.floating));
       return;
     }
-    final animal = Animal(id: animalId, purpose: _purpose, gender: _gender, breed: _breed, location: _location, createdAt: DateTime.now().millisecondsSinceEpoch);
+    // Link the cow to its farm (cow.farm_uuid) by the selected location name.
+    final farms = context.read<FarmProvider>().locations;
+    FarmLocation? farm;
+    for (final f in farms) {
+      if (f.name == _location) {
+        farm = f;
+        break;
+      }
+    }
+    final animal = Animal(
+      id: animalId,
+      purpose: _purpose,
+      gender: _gender,
+      breed: _breed,
+      location: _location,
+      farmUuid: farm?.id,
+      createdAt: DateTime.now().millisecondsSinceEpoch,
+    );
     context.read<AnimalProvider>().saveAnimal(animal);
     Navigator.of(context).pushReplacementNamed('/capture', arguments: animalId);
   }
@@ -47,6 +61,7 @@ class _RegisterAnimalScreenState extends State<RegisterAnimalScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final animalId = ModalRoute.of(context)!.settings.arguments as String;
+    final locations = context.watch<FarmProvider>().locations;
 
     return Scaffold(
       body: Column(
@@ -85,7 +100,7 @@ class _RegisterAnimalScreenState extends State<RegisterAnimalScreen> {
                   const SizedBox(height: 20),
                   _label('Local de Pasto', isDark),
                   const SizedBox(height: 8),
-                  _dropdown(isDark, Icons.location_on, _location, _locations.map((l) => DropdownMenuItem(value: l.name, child: Text(l.name))).toList(), (v) => setState(() => _location = v ?? ''), _locations.isEmpty ? 'Nenhum local disponível' : null),
+                  _dropdown(isDark, Icons.location_on, _location, locations.map((l) => DropdownMenuItem(value: l.name, child: Text(l.name))).toList(), (v) => setState(() => _location = v ?? ''), locations.isEmpty ? 'Nenhum local disponível' : null),
                   const SizedBox(height: 32),
                   _saveBtn(isDark),
                   const SizedBox(height: 16),

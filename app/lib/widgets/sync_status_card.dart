@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
 import '../config/theme.dart';
 
+/// Shows the cloud sync state on the dashboard. Reflects the real number of
+/// PENDING records, an in-progress sync, and the last successful sync time.
+/// Tappable to trigger a manual sync.
 class SyncStatusCard extends StatelessWidget {
   final int pendingCount;
+  final bool isSyncing;
+  final int lastSyncAt;
+  final VoidCallback? onTap;
 
-  const SyncStatusCard({super.key, required this.pendingCount});
+  const SyncStatusCard({
+    super.key,
+    required this.pendingCount,
+    this.isSyncing = false,
+    this.lastSyncAt = 0,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,51 +27,80 @@ class SyncStatusCard extends StatelessWidget {
         ? (isDark ? AppTheme.darkPrimary : AppTheme.orange500)
         : (isDark ? AppTheme.green400 : AppTheme.green500);
 
-    return Container(
-      margin: const EdgeInsets.only(top: 16),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: isDark ? AppTheme.darkInputBg : AppTheme.lightInputBg,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isDark ? AppTheme.darkCardBorder : AppTheme.lightCardBorder,
-          width: 2,
+    final String title;
+    final String subtitle;
+    if (isSyncing) {
+      title = 'A Sincronizar…';
+      subtitle = 'A contactar a cloud';
+    } else if (hasPending) {
+      title = 'Sincronização Pendente';
+      subtitle = 'A aguardar rede ($pendingCount itens)';
+    } else {
+      title = 'Cloud Sincronizada';
+      subtitle = lastSyncAt > 0
+          ? 'Última sincronização ${_formatTime(lastSyncAt)}'
+          : 'Todos os dados seguros';
+    }
+
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.only(top: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          color: isDark ? AppTheme.darkInputBg : AppTheme.lightInputBg,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: isDark ? AppTheme.darkCardBorder : AppTheme.lightCardBorder,
+            width: 2,
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.cloud, size: 24, color: statusColor),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: statusColor,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (isSyncing)
+              SizedBox(
+                width: 18,
+                height: 18,
+                child: CircularProgressIndicator(strokeWidth: 2.5, color: statusColor),
+              )
+            else if (hasPending)
+              _PulsingDot(color: statusColor),
+          ],
         ),
       ),
-      child: Row(
-        children: [
-          Icon(Icons.cloud, size: 24, color: statusColor),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  hasPending ? 'Sincronização Pendente' : 'Cloud Sincronizada',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: statusColor,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  hasPending
-                      ? 'A aguardar rede ($pendingCount itens)'
-                      : 'Todos os dados seguros',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (hasPending)
-            _PulsingDot(color: statusColor),
-        ],
-      ),
     );
+  }
+
+  String _formatTime(int millis) {
+    final t = DateTime.fromMillisecondsSinceEpoch(millis);
+    final h = t.hour.toString().padLeft(2, '0');
+    final m = t.minute.toString().padLeft(2, '0');
+    return '$h:$m';
   }
 }
 
