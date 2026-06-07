@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../config/theme.dart';
 import '../models/landmark.dart';
 import '../models/capture.dart';
+import '../models/sync_status.dart';
 import '../providers/capture_provider.dart';
 import '../widgets/landmark_dot.dart';
 
@@ -57,7 +58,7 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
       landmarks: _landmarks.map((l) => LandmarkPoint(
         id: l.id, x: l.x, y: l.y, label: l.label, color: l.color,
       )).toList(),
-      synced: false,
+      syncStatus: SyncStatus.pending,
     );
     context.read<CaptureProvider>().saveCapture(capture);
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Captura guardada com sucesso!'), behavior: SnackBarBehavior.floating));
@@ -320,7 +321,6 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
     if (_popupPointIndex != null) {
       final i = _popupPointIndex!;
       final lm = _landmarks[i];
-      final dotSize = 12.0;
       // We calculate the exact center of the dot to position the popup relative to it
       final centerX = lm.x / 100 * constraints.maxWidth;
       final centerY = lm.y / 100 * constraints.maxHeight;

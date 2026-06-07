@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../config/theme.dart';
-import '../services/storage_service.dart';
+import '../providers/animal_provider.dart';
 import 'package:provider/provider.dart';
 
 class AnimalIdentificationScreen extends StatefulWidget {
@@ -20,8 +20,7 @@ class _AnimalIdentificationScreenState extends State<AnimalIdentificationScreen>
   }
 
   void _processId(String id) {
-    final storage = context.read<StorageService>();
-    final animal = storage.getAnimalById(id);
+    final animal = context.read<AnimalProvider>().getAnimalById(id);
     if (animal != null) {
       Navigator.of(context).pushNamed('/capture', arguments: id);
     } else {

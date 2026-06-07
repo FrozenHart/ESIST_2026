@@ -1,18 +1,17 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user.dart';
-import '../models/animal.dart';
-import '../models/capture.dart';
-import '../models/location.dart';
+import '../data/sync/sync_service.dart';
 
-class StorageService {
-  static const String _capturesKey = 'precision_livestock_captures';
-  static const String _animalsKey = 'precision_livestock_animals';
+/// App preferences and the sync checkpoint. Domain data (users, farms, cows,
+/// records) now lives in SQLite via the repositories — this layer only holds the
+/// lightweight key/value state: theme, the logged-in session, `lastSyncAt`
+/// (README §Sync Flow), and the one-time migration flag.
+class StorageService implements SyncCheckpoint {
   static const String _themeKey = 'precision_livestock_theme';
-  static const String _usersKey = 'precision_livestock_users';
-  static const String _locationsKey = 'precision_livestock_locations';
-  static const String _accessKey = 'precision_livestock_access';
   static const String _authKey = 'precision_livestock_current_user';
+  static const String _lastSyncKey = 'precision_livestock_last_sync_at';
+  static const String _migratedKey = 'precision_livestock_migrated_v1';
 
   late SharedPreferences _prefs;
 
@@ -20,168 +19,46 @@ class StorageService {
     _prefs = await SharedPreferences.getInstance();
   }
 
+  /// Exposed for the legacy-data migration (`lib/data/migration.dart`).
+  SharedPreferences get prefs => _prefs;
+
   // ── Theme ──
   String getTheme() => _prefs.getString(_themeKey) ?? 'dark';
+  Future<void> setTheme(String theme) => _prefs.setString(_themeKey, theme);
 
-  Future<void> setTheme(String theme) async {
-    await _prefs.setString(_themeKey, theme);
-  }
-
-  // ── Users ──
-  List<AppUser> getUsers() {
-    final data = _prefs.getString(_usersKey);
-    if (data == null) return [];
-    final list = jsonDecode(data) as List;
-    return list.map((e) => AppUser.fromJson(e as Map<String, dynamic>)).toList();
-  }
-
-  Future<void> saveUser(AppUser user) async {
-    final users = getUsers();
-    users.add(user);
-    await _prefs.setString(_usersKey, jsonEncode(users.map((u) => u.toJson()).toList()));
-  }
-
+  // ── Session ──
   AppUser? getCurrentUser() {
     final data = _prefs.getString(_authKey);
     if (data == null) return null;
-    return AppUser.fromJson(jsonDecode(data) as Map<String, dynamic>);
+    final map = Map<String, Object?>.from(jsonDecode(data) as Map);
+    // Tolerate a session saved by the pre-SQLite app ({id,...} instead of {uid,...}).
+    if (!map.containsKey('uid') && map.containsKey('id')) {
+      return AppUser(
+        id: map['id'] as String,
+        email: (map['email'] as String?) ?? '',
+        password: map['password'] as String?,
+        role: (map['role'] as String?) ?? 'criador',
+      );
+    }
+    return AppUser.fromMap(map);
   }
 
   Future<void> setCurrentUser(AppUser? user) async {
     if (user != null) {
-      await _prefs.setString(_authKey, jsonEncode(user.toJson()));
+      await _prefs.setString(_authKey, jsonEncode(user.toMap()));
     } else {
       await _prefs.remove(_authKey);
     }
   }
 
-  // ── Locations ──
-  List<FarmLocation> getLocations() {
-    final data = _prefs.getString(_locationsKey);
-    if (data == null) return [];
-    final list = jsonDecode(data) as List;
-    return list.map((e) => FarmLocation.fromJson(e as Map<String, dynamic>)).toList();
-  }
+  // ── Sync checkpoint (README §Sync Flow — "Track lastSyncAt locally") ──
+  @override
+  int get lastSyncAt => _prefs.getInt(_lastSyncKey) ?? 0;
 
-  Future<void> saveLocation(FarmLocation loc) async {
-    final locs = getLocations();
-    final index = locs.indexWhere((l) => l.id == loc.id);
-    if (index >= 0) {
-      locs[index] = loc;
-    } else {
-      locs.add(loc);
-    }
-    await _prefs.setString(_locationsKey, jsonEncode(locs.map((l) => l.toJson()).toList()));
-  }
+  @override
+  Future<void> setLastSyncAt(int value) => _prefs.setInt(_lastSyncKey, value);
 
-  Future<void> deleteLocation(String id) async {
-    final locs = getLocations().where((l) => l.id != id).toList();
-    await _prefs.setString(_locationsKey, jsonEncode(locs.map((l) => l.toJson()).toList()));
-  }
-
-  List<Map<String, String>> getAccessList() {
-    final data = _prefs.getString(_accessKey);
-    if (data == null) return [];
-    final list = jsonDecode(data) as List;
-    return list.map((e) => Map<String, String>.from(e as Map)).toList();
-  }
-
-  Future<void> addAccess(String tecnicoId, String locationId) async {
-    final access = getAccessList();
-    if (!access.any((a) => a['tecnicoId'] == tecnicoId && a['locationId'] == locationId)) {
-      access.add({'tecnicoId': tecnicoId, 'locationId': locationId});
-      await _prefs.setString(_accessKey, jsonEncode(access));
-    }
-  }
-
-  List<FarmLocation> getUserLocations(AppUser user) {
-    final allLocs = getLocations();
-    if (user.role == 'criador') {
-      return allLocs.where((l) => l.criadorId == user.id).toList();
-    } else {
-      final accessIds = getAccessList()
-          .where((a) => a['tecnicoId'] == user.id)
-          .map((a) => a['locationId'])
-          .toList();
-      return allLocs.where((l) => accessIds.contains(l.id)).toList();
-    }
-  }
-
-  // ── Animals ──
-  List<Animal> getAnimals() {
-    try {
-      final data = _prefs.getString(_animalsKey);
-      if (data == null) return [];
-      final list = jsonDecode(data) as List;
-      return list.map((e) => Animal.fromJson(e as Map<String, dynamic>)).toList();
-    } catch (e) {
-      return [];
-    }
-  }
-
-  Animal? getAnimalById(String id) {
-    final animals = getAnimals();
-    try {
-      return animals.firstWhere((a) => a.id == id);
-    } catch (_) {
-      return null;
-    }
-  }
-
-  Future<void> saveAnimal(Animal animal) async {
-    try {
-      final animals = getAnimals();
-      final index = animals.indexWhere((a) => a.id == animal.id);
-      if (index >= 0) {
-        animals[index] = animal;
-      } else {
-        animals.add(animal);
-      }
-      await _prefs.setString(_animalsKey, jsonEncode(animals.map((a) => a.toJson()).toList()));
-    } catch (e) {
-      // ignore
-    }
-  }
-
-  // ── Captures ──
-  List<Capture> getCaptures() {
-    try {
-      final data = _prefs.getString(_capturesKey);
-      if (data == null) return [];
-      final list = jsonDecode(data) as List;
-      return list.map((e) => Capture.fromJson(e as Map<String, dynamic>)).toList();
-    } catch (e) {
-      return [];
-    }
-  }
-
-  Future<void> saveCapture(Capture capture) async {
-    try {
-      final captures = getCaptures();
-      captures.add(capture);
-      await _prefs.setString(_capturesKey, jsonEncode(captures.map((c) => c.toJson()).toList()));
-    } catch (e) {
-      // ignore
-    }
-  }
-
-  int getPendingSyncCount() {
-    return getCaptures().where((c) => !c.synced).length;
-  }
-
-  List<Capture> getTodaysCaptures() {
-    final today = DateTime.now();
-    final startOfDay = DateTime(today.year, today.month, today.day).millisecondsSinceEpoch;
-    return getCaptures().where((c) => c.timestamp >= startOfDay).toList();
-  }
-
-  Future<void> syncAllCaptures() async {
-    await Future.delayed(const Duration(milliseconds: 1500));
-    final captures = getCaptures().map((c) => c.copyWith(synced: true)).toList();
-    await _prefs.setString(_capturesKey, jsonEncode(captures.map((c) => c.toJson()).toList()));
-  }
-
-  Future<void> clearAll() async {
-    await _prefs.clear();
-  }
+  // ── Migration flag ──
+  bool get isMigrated => _prefs.getBool(_migratedKey) ?? false;
+  Future<void> setMigrated() => _prefs.setBool(_migratedKey, true);
 }

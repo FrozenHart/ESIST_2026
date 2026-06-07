@@ -1,1 +1,25 @@
 .idea
+
+# Flutter/Dart generated
+app/.dart_tool/
+app/build/
+app/*.iml
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+app/ios/Pods/
+app/ios/.symlinks/
+app/linux/flutter/generated_*
+app/macos/Flutter/GeneratedPluginRegistrant.swift
+app/macos/Pods/
+app/windows/flutter/generated_*
+
+# Node.js
+dev/server/node_modules/
+
+# OS files
+*.DS_Store
+Thumbs.db
+desktop.ini

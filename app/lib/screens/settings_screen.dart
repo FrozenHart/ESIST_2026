@@ -4,7 +4,9 @@ import '../config/theme.dart';
 import '../config/constants.dart';
 import '../providers/theme_provider.dart';
 import '../providers/capture_provider.dart';
-import '../services/storage_service.dart';
+import '../providers/auth_provider.dart';
+import '../providers/animal_provider.dart';
+import '../data/local/app_database.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -49,6 +51,31 @@ class SettingsScreen extends StatelessWidget {
                   _infoRow('Capturas Totais:', '$total', isDark),
                   _infoRow('Sincronizadas:', '$synced', isDark, valueColor: isDark ? AppTheme.green400 : AppTheme.green600),
                   _infoRow('Pendentes:', '$pending', isDark, valueColor: isDark ? AppTheme.darkPrimary : AppTheme.orange500),
+                ])),
+                const SizedBox(height: 16),
+                // Sync
+                _card(isDark, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [Icon(Icons.cloud_sync, size: 32, color: isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary), const SizedBox(width: 12), Text('Sincronização', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary))]),
+                  const SizedBox(height: 8),
+                  Text('A app sincroniza automaticamente com a cloud. Pode forçar uma sincronização agora.', style: TextStyle(fontSize: 14, color: isDark ? const Color(0xFFD4D4D8) : AppTheme.lightTextSecondary)),
+                  const SizedBox(height: 16),
+                  GestureDetector(
+                    onTap: cp.isSyncing ? null : () => _syncNow(context),
+                    child: Opacity(
+                      opacity: cp.isSyncing ? 0.6 : 1.0,
+                      child: Container(
+                        width: double.infinity, padding: const EdgeInsets.symmetric(vertical: 20),
+                        decoration: BoxDecoration(color: isDark ? AppTheme.darkInputBg : const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(16), border: Border.all(color: isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary, width: 4)),
+                        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                          cp.isSyncing
+                              ? SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 3, color: isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary))
+                              : Icon(Icons.sync, size: 28, color: isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary),
+                          const SizedBox(width: 12),
+                          Text(cp.isSyncing ? 'A sincronizar…' : 'Sincronizar agora', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary)),
+                        ]),
+                      ),
+                    ),
+                  ),
                 ])),
                 const SizedBox(height: 16),
                 // Storage
@@ -128,6 +155,17 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
+  Future<void> _syncNow(BuildContext ctx) async {
+    final result = await ctx.read<CaptureProvider>().syncAll();
+    if (!ctx.mounted) return;
+    ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
+      content: Text(result.ok
+          ? 'Sincronização concluída (${result.pushed} enviados, ${result.pulled} recebidos).'
+          : 'Falha na sincronização. Tente novamente.'),
+      behavior: SnackBarBehavior.floating,
+    ));
+  }
+
   void _clearData(BuildContext ctx) {
     showDialog(
       context: ctx,
@@ -138,12 +176,21 @@ class SettingsScreen extends StatelessWidget {
           TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancelar')),
           TextButton(
             onPressed: () async {
+              // Capture everything we need up front so we don't touch `ctx` across awaits.
+              final db = ctx.read<AppDatabase>();
+              final auth = ctx.read<AuthProvider>();
+              final animals = ctx.read<AnimalProvider>();
+              final captures = ctx.read<CaptureProvider>();
+              final messenger = ScaffoldMessenger.of(ctx);
+              final navigator = Navigator.of(ctx);
               Navigator.pop(c);
-              await ctx.read<StorageService>().clearAll();
-              if (ctx.mounted) {
-                ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(content: Text('Dados apagados com sucesso!'), behavior: SnackBarBehavior.floating));
-                Navigator.of(ctx).pushNamedAndRemoveUntil('/', (_) => false);
-              }
+              // Wipe the local SQLite tables, end the session, and refresh caches.
+              await db.clearAll();
+              await auth.logout();
+              await animals.load();
+              await captures.load();
+              messenger.showSnackBar(const SnackBar(content: Text('Dados apagados com sucesso!'), behavior: SnackBarBehavior.floating));
+              navigator.pushNamedAndRemoveUntil('/auth', (_) => false);
             },
             child: const Text('Apagar', style: TextStyle(color: Colors.red)),
           ),

@@ -1,0 +1,2 @@
+C:/Users/Bruno Esteves/Desktop/ESIT/pratica/esist/app/build/.cxx/debug/60131345/armeabi-v7a/CMakeFiles/edit_cache.dir
+C:/Users/Bruno Esteves/Desktop/ESIT/pratica/esist/app/build/.cxx/debug/60131345/armeabi-v7a/CMakeFiles/rebuild_cache.dir
