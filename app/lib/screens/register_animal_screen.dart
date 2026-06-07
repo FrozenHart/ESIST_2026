@@ -18,6 +18,13 @@ class _RegisterAnimalScreenState extends State<RegisterAnimalScreen> {
   String _gender = '';
   String _breed = '';
   String _location = '';
+  final _newLocController = TextEditingController();
+
+  @override
+  void dispose() {
+    _newLocController.dispose();
+    super.dispose();
+  }
 
   @override
   void didChangeDependencies() {
@@ -26,6 +33,19 @@ class _RegisterAnimalScreenState extends State<RegisterAnimalScreen> {
     final locations = context.read<FarmProvider>().locations;
     if (locations.isNotEmpty && _location.isEmpty) {
       _location = locations.first.name;
+    }
+  }
+
+  Future<void> _addLocation() async {
+    final name = _newLocController.text.trim();
+    if (name.isEmpty) return;
+    await context.read<FarmProvider>().addLocation(name);
+    if (!mounted) return;
+    _newLocController.clear();
+    // Auto-select the newly created location
+    final locations = context.read<FarmProvider>().locations;
+    if (locations.isNotEmpty) {
+      setState(() => _location = locations.first.name);
     }
   }
 
@@ -100,7 +120,49 @@ class _RegisterAnimalScreenState extends State<RegisterAnimalScreen> {
                   const SizedBox(height: 20),
                   _label('Local de Pasto', isDark),
                   const SizedBox(height: 8),
-                  _dropdown(isDark, Icons.location_on, _location, locations.map((l) => DropdownMenuItem(value: l.name, child: Text(l.name))).toList(), (v) => setState(() => _location = v ?? ''), locations.isEmpty ? 'Nenhum local disponível' : null),
+                  if (locations.isEmpty)
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: isDark ? AppTheme.darkCardBorder : AppTheme.lightCardBorder, width: 4),
+                      ),
+                      child: Column(
+                        children: [
+                          Text('Nenhum local disponível. Crie um novo:', style: TextStyle(fontSize: 14, color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary)),
+                          const SizedBox(height: 12),
+                          TextField(
+                            controller: _newLocController,
+                            decoration: InputDecoration(
+                              hintText: 'Nome do local',
+                              prefixIcon: Icon(Icons.location_on, color: isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                              filled: true,
+                              fillColor: isDark ? AppTheme.darkInputBg : AppTheme.lightInputBg,
+                            ),
+                            style: TextStyle(color: isDark ? AppTheme.darkTextPrimary : AppTheme.lightTextPrimary),
+                          ),
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton.icon(
+                              onPressed: _addLocation,
+                              icon: const Icon(Icons.add_location),
+                              label: const Text('Criar Local'),
+                              style: ElevatedButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(vertical: 16),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                backgroundColor: isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary,
+                                foregroundColor: isDark ? const Color(0xFF09090B) : Colors.white,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    _dropdown(isDark, Icons.location_on, _location, locations.map((l) => DropdownMenuItem(value: l.name, child: Text(l.name))).toList(), (v) => setState(() => _location = v ?? ''), null),
                   const SizedBox(height: 32),
                   _saveBtn(isDark),
                   const SizedBox(height: 16),

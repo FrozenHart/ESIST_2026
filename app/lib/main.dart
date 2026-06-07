@@ -14,6 +14,7 @@ import 'data/repositories/cow_repository.dart';
 import 'data/repositories/record_repository.dart';
 import 'data/sync/sqflite_local_store.dart';
 import 'data/sync/sync_service.dart';
+import 'data/seeder.dart';
 import 'providers/theme_provider.dart';
 import 'providers/auth_provider.dart';
 import 'providers/animal_provider.dart';
@@ -41,6 +42,17 @@ Future<void> main() async {
   final database = await AppDatabase.open();
   // Bring any data saved by the pre-SQLite app into the new tables (runs once).
   await migrateLegacyPrefs(database.db, storage);
+
+  // Seed with realistic data when launched with `--dart-define=seed=true`
+  // Runs at most once — guarded by a SharedPreferences flag.
+  const seedEnabled = bool.fromEnvironment('seed', defaultValue: false);
+  if (seedEnabled) {
+    final seeded = storage.prefs.getBool('db_seeded') ?? false;
+    if (!seeded) {
+      await DatabaseSeeder.seed(database.db, storage);
+      await storage.prefs.setBool('db_seeded', true);
+    }
+  }
 
   final db = database.db;
   final userRepo = UserRepository(db);

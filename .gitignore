@@ -23,3 +23,19 @@ dev/server/node_modules/
 *.DS_Store
 Thumbs.db
 desktop.ini
+
+# Dev logs
+log.txt
+
+# Model files (download-only, not tracked)
+algorithems/*.pt
+algorithems/*.onnx
+algorithems/yolov8n-seg_saved_model/
+algorithems/__pycache__/
+
+# Dev scripts (algorithem exploration)
+algorithems/inspect_tflite.py
+algorithems/test_tflite.py
+
+# Calibration sample data
+calibration_image_sample_data_*.npy

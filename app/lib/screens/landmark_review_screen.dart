@@ -3,18 +3,32 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../config/theme.dart';
 import '../models/landmark.dart';
+import '../models/analysis_result.dart';
 import '../models/capture.dart';
 import '../models/sync_status.dart';
 import '../providers/capture_provider.dart';
 import '../widgets/landmark_dot.dart';
 
-final _initialLandmarks = [
-  LandmarkPoint(id: '1', x: 20, y: 35, label: 'Garupa', color: '#f59e0b'),
-  LandmarkPoint(id: '2', x: 75, y: 32, label: 'Cernelha', color: '#10b981'),
-  LandmarkPoint(id: '3', x: 25, y: 85, label: 'Pata Traseira', color: '#3b82f6'),
-  LandmarkPoint(id: '4', x: 70, y: 85, label: 'Pata Dianteira', color: '#8b5cf6'),
-  LandmarkPoint(id: '5', x: 50, y: 60, label: 'Centro', color: '#ef4444'),
-  LandmarkPoint(id: '6', x: 45, y: 35, label: 'Lombo', color: '#06b6d4'),
+const _pointLabels = {
+  'ref1': 'Ref. 1',
+  'ref2': 'Ref. 2',
+  'cernelha': 'Cernelha',
+  'chao_frente': 'Pata Dianteira',
+  'anca': 'Garupa',
+  'chao_tras': 'Pata Traseira',
+  'b1_inicio': 'Centro',
+  'b1_fim': 'Lombo',
+};
+
+final _hardcodedLandmarks = [
+  LandmarkPoint(id: '1', x: 20, y: 30, label: 'Ref. 1', color: '#22c55e'),
+  LandmarkPoint(id: '2', x: 80, y: 30, label: 'Ref. 2', color: '#22c55e'),
+  LandmarkPoint(id: '3', x: 65, y: 35, label: 'Cernelha', color: '#f59e0b'),
+  LandmarkPoint(id: '4', x: 30, y: 35, label: 'Garupa', color: '#10b981'),
+  LandmarkPoint(id: '5', x: 70, y: 85, label: 'Pata Dianteira', color: '#3b82f6'),
+  LandmarkPoint(id: '6', x: 25, y: 85, label: 'Pata Traseira', color: '#8b5cf6'),
+  LandmarkPoint(id: '7', x: 55, y: 50, label: 'Centro', color: '#ef4444'),
+  LandmarkPoint(id: '8', x: 40, y: 40, label: 'Lombo', color: '#06b6d4'),
 ];
 
 Color _parseHex(String hex) {
@@ -30,11 +44,15 @@ class LandmarkReviewScreen extends StatefulWidget {
 
 class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
   late List<LandmarkPoint> _landmarks;
-  
+  bool _initialized = false;
+
   int? _editingPointIndex; // Which point is currently being dragged/edited
   int? _popupPointIndex;   // Which point has the popup open
   LandmarkPoint? _backupPoint; // Backup of the point before editing started
   bool _isDragging = false; // True when dragging a dot (disables InteractiveViewer pan)
+  double? _a1Cm;
+  double? _a2Cm;
+  double? _b1Cm;
   
   final TransformationController _transformController = TransformationController();
   final _imageKey = GlobalKey();
@@ -42,7 +60,40 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
   @override
   void initState() {
     super.initState();
-    _landmarks = _initialLandmarks.map((l) => l.copyWith(x: l.x, y: l.y)).toList();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+
+    final args = ModalRoute.of(context)!.settings.arguments as Map;
+    final analysisResult = args['analysisResult'] as AnalysisResult?;
+
+    if (analysisResult != null && analysisResult.error == null) {
+      final colorPalette = [
+        '#f59e0b', '#10b981', '#3b82f6',
+        '#8b5cf6', '#ef4444', '#06b6d4',
+      ];
+      _landmarks = analysisResult.points.asMap().entries.map((e) {
+        final pt = e.value;
+        final label = _pointLabels[pt.id] ?? pt.id;
+        final color = colorPalette[e.key % colorPalette.length];
+        return LandmarkPoint(
+          id: '${e.key + 1}',
+          x: pt.x,
+          y: pt.y,
+          label: label,
+          color: color,
+        );
+      }).toList();
+      _a1Cm = analysisResult.measurements.a1Cm;
+      _a2Cm = analysisResult.measurements.a2Cm;
+      _b1Cm = analysisResult.measurements.b1Cm;
+    } else {
+      _landmarks = _hardcodedLandmarks.map((l) => l.copyWith(x: l.x, y: l.y)).toList();
+    }
   }
 
   void _handleSave() {
@@ -59,6 +110,9 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
         id: l.id, x: l.x, y: l.y, label: l.label, color: l.color,
       )).toList(),
       syncStatus: SyncStatus.pending,
+      a1Cm: _a1Cm,
+      a2Cm: _a2Cm,
+      b1Cm: _b1Cm,
     );
     context.read<CaptureProvider>().saveCapture(capture);
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Captura guardada com sucesso!'), behavior: SnackBarBehavior.floating));
@@ -362,16 +416,28 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
   }
 
   Widget _estimatesCard(bool isDark) {
+    final hasMeasures = _a1Cm != null || _a2Cm != null || _b1Cm != null;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface, borderRadius: BorderRadius.circular(12), border: Border.all(color: isDark ? AppTheme.darkCardBorder : AppTheme.lightCardBorder, width: 2)),
-        child: Row(children: [
-          Expanded(child: _estItem('Peso Est.', '460 kg', isDark ? AppTheme.blue400 : AppTheme.blue600, isDark)),
-          const SizedBox(width: 8),
-          Expanded(child: _estItem('Altura', '142 cm', isDark ? AppTheme.green400 : AppTheme.green600, isDark)),
-        ]),
+        child: hasMeasures
+            ? Row(children: [
+                if (_a1Cm != null)
+                  Expanded(child: _estItem('A1 (Alt. Garupa)', '${_a1Cm!.toStringAsFixed(1)} cm', isDark ? AppTheme.blue400 : AppTheme.blue600, isDark)),
+                if (_a1Cm != null && _a2Cm != null) const SizedBox(width: 8),
+                if (_a2Cm != null)
+                  Expanded(child: _estItem('A2 (Alt. Cernelha)', '${_a2Cm!.toStringAsFixed(1)} cm', isDark ? AppTheme.green400 : AppTheme.green600, isDark)),
+                if (_a2Cm != null && _b1Cm != null) const SizedBox(width: 8),
+                if (_b1Cm != null)
+                  Expanded(child: _estItem('B1 (Comp. Corpo)', '${_b1Cm!.toStringAsFixed(1)} cm', isDark ? AppTheme.red500 : AppTheme.red600, isDark)),
+              ])
+            : Row(children: [
+                Expanded(child: _estItem('Peso Est.', '— kg', isDark ? AppTheme.blue400 : AppTheme.blue600, isDark)),
+                const SizedBox(width: 8),
+                Expanded(child: _estItem('Altura', '— cm', isDark ? AppTheme.green400 : AppTheme.green600, isDark)),
+              ]),
       ),
     );
   }
@@ -380,8 +446,9 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(color: isDark ? AppTheme.darkInputBg : AppTheme.lightInputBg, borderRadius: BorderRadius.circular(8), border: Border.all(color: isDark ? AppTheme.darkCardBorder : AppTheme.lightCardBorder)),
-      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-        Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary)),
+        const SizedBox(height: 4),
         Text(value, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: valueColor)),
       ]),
     );

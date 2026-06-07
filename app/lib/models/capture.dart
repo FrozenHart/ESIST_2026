@@ -17,6 +17,9 @@ class Capture {
   final SyncStatus syncStatus;
   final int timestamp;
   final int clientUpdatedAt;
+  final double? a1Cm;
+  final double? a2Cm;
+  final double? b1Cm;
 
   Capture({
     required this.id,
@@ -27,6 +30,9 @@ class Capture {
     required this.syncStatus,
     required this.timestamp,
     this.clientUpdatedAt = 0,
+    this.a1Cm,
+    this.a2Cm,
+    this.b1Cm,
   });
 
   /// Convenience flag for the UI (dashboard / settings).
@@ -35,6 +41,9 @@ class Capture {
   /// Everything stored in the `measures` column / sent to the cloud.
   Map<String, dynamic> get measures => {
         'landmarks': landmarks.map((l) => l.toJson()).toList(),
+        if (a1Cm != null) 'a1_cm': a1Cm,
+        if (a2Cm != null) 'a2_cm': a2Cm,
+        if (b1Cm != null) 'b1_cm': b1Cm,
       };
 
   Capture copyWith({
@@ -42,6 +51,9 @@ class Capture {
     String? imageKey,
     SyncStatus? syncStatus,
     int? clientUpdatedAt,
+    double? a1Cm,
+    double? a2Cm,
+    double? b1Cm,
   }) {
     return Capture(
       id: id,
@@ -52,6 +64,9 @@ class Capture {
       syncStatus: syncStatus ?? this.syncStatus,
       timestamp: timestamp,
       clientUpdatedAt: clientUpdatedAt ?? this.clientUpdatedAt,
+      a1Cm: a1Cm ?? this.a1Cm,
+      a2Cm: a2Cm ?? this.a2Cm,
+      b1Cm: b1Cm ?? this.b1Cm,
     );
   }
 
@@ -83,6 +98,9 @@ class Capture {
       syncStatus: SyncStatus.fromDb(m['sync_status']),
       timestamp: (m['timestamp'] as num?)?.toInt() ?? 0,
       clientUpdatedAt: (m['client_updated_at'] as num?)?.toInt() ?? 0,
+      a1Cm: (measures['a1_cm'] as num?)?.toDouble(),
+      a2Cm: (measures['a2_cm'] as num?)?.toDouble(),
+      b1Cm: (measures['b1_cm'] as num?)?.toDouble(),
     );
   }
 }

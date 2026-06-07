@@ -24,6 +24,10 @@ dependencies:
   path: ^1.9.0
   # API client transport for cloud sync
   http: ^1.6.0
+  # TFLite inference for on-device YOLOv8-seg analysis
+  tflite_flutter: ^0.11.0
+  # Image decoding, pixel access, and manipulation
+  image: ^4.0.0
 
 dev_dependencies:
   flutter_test:
@@ -38,3 +42,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/models/

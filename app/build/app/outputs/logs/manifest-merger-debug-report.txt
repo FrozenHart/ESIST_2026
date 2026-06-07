@@ -16,6 +16,12 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Bruno Esteves\.gra
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\ad9c241a934d1092595d007998358bdd\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f6ffa93e276b072bb7f168b96152c77c\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f6ffa93e276b072bb7f168b96152c77c\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [org.tensorflow:tensorflow-lite:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\09d351f1c7172ae7b5d9b955b814d76a\transformed\tensorflow-lite-2.11.0\AndroidManifest.xml:10:5-20
+MERGED from [org.tensorflow:tensorflow-lite:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\09d351f1c7172ae7b5d9b955b814d76a\transformed\tensorflow-lite-2.11.0\AndroidManifest.xml:10:5-20
+MERGED from [org.tensorflow:tensorflow-lite-gpu:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\3aafcd8308eed652814acc2333525e8c\transformed\tensorflow-lite-gpu-2.11.0\AndroidManifest.xml:10:5-20
+MERGED from [org.tensorflow:tensorflow-lite-gpu:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\3aafcd8308eed652814acc2333525e8c\transformed\tensorflow-lite-gpu-2.11.0\AndroidManifest.xml:10:5-20
+MERGED from [org.tensorflow:tensorflow-lite-api:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\e7f64ee3bc4b472b1a56acf095b6563a\transformed\tensorflow-lite-api-2.11.0\AndroidManifest.xml:10:5-20
+MERGED from [org.tensorflow:tensorflow-lite-api:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\e7f64ee3bc4b472b1a56acf095b6563a\transformed\tensorflow-lite-api-2.11.0\AndroidManifest.xml:10:5-20
 	android:extractNativeLibs
 		INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
 	android:appComponentFactory
@@ -34,6 +40,7 @@ MERGED from [:jni_flutter] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app
 MERGED from [:jni] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\jni\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
 MERGED from [:shared_preferences_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\shared_preferences_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
 MERGED from [:sqflite_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\sqflite_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:tflite_flutter] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\tflite_flutter\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.preference:preference:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6765e4ba617a7c833756fd91ca26cefb\transformed\preference-1.2.1\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.recyclerview:recyclerview:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\40be290fcc04cd5c7e5f9518e2c46815\transformed\recyclerview-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6d247f2536c4ecacd30b827c971a8dfc\transformed\legacy-support-core-ui-1.0.0\AndroidManifest.xml:17:1-22:12
@@ -90,7 +97,10 @@ MERGED from [androidx.print:print:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8
 MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\4de366a0e43bd41a1fc4681ed45c547b\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\4869ad8a97f86b3cf781dfbe5635387d\transformed\core-viewtree-1.0.0\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0b6234c82efeb8148ccb60947a7db599\transformed\runtime-annotation\AndroidManifest.xml:2:1-7:12
+MERGED from [org.tensorflow:tensorflow-lite:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\09d351f1c7172ae7b5d9b955b814d76a\transformed\tensorflow-lite-2.11.0\AndroidManifest.xml:2:1-12:12
+MERGED from [org.tensorflow:tensorflow-lite-gpu:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\3aafcd8308eed652814acc2333525e8c\transformed\tensorflow-lite-gpu-2.11.0\AndroidManifest.xml:2:1-12:12
 MERGED from [com.getkeepsafe.relinker:relinker:1.4.5] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f7e682816e13c470ac8c0663f0de1c08\transformed\relinker-1.4.5\AndroidManifest.xml:2:1-7:12
+MERGED from [org.tensorflow:tensorflow-lite-api:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\e7f64ee3bc4b472b1a56acf095b6563a\transformed\tensorflow-lite-api-2.11.0\AndroidManifest.xml:2:1-12:12
 	package
 		INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
 	android:versionName
@@ -131,6 +141,8 @@ MERGED from [:shared_preferences_android] C:\Users\Bruno Esteves\Desktop\ESIT\pr
 MERGED from [:shared_preferences_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\shared_preferences_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
 MERGED from [:sqflite_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\sqflite_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
 MERGED from [:sqflite_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\sqflite_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:tflite_flutter] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\tflite_flutter\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:tflite_flutter] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\tflite_flutter\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
 MERGED from [androidx.preference:preference:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6765e4ba617a7c833756fd91ca26cefb\transformed\preference-1.2.1\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.preference:preference:1.2.1] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\6765e4ba617a7c833756fd91ca26cefb\transformed\preference-1.2.1\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.recyclerview:recyclerview:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\40be290fcc04cd5c7e5f9518e2c46815\transformed\recyclerview-1.0.0\AndroidManifest.xml:20:5-44
@@ -243,12 +255,21 @@ MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Bruno Esteves\.gradle\c
 MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\4869ad8a97f86b3cf781dfbe5635387d\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
 MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0b6234c82efeb8148ccb60947a7db599\transformed\runtime-annotation\AndroidManifest.xml:5:5-44
 MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\0b6234c82efeb8148ccb60947a7db599\transformed\runtime-annotation\AndroidManifest.xml:5:5-44
+MERGED from [org.tensorflow:tensorflow-lite:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\09d351f1c7172ae7b5d9b955b814d76a\transformed\tensorflow-lite-2.11.0\AndroidManifest.xml:7:5-8:41
+MERGED from [org.tensorflow:tensorflow-lite:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\09d351f1c7172ae7b5d9b955b814d76a\transformed\tensorflow-lite-2.11.0\AndroidManifest.xml:7:5-8:41
+MERGED from [org.tensorflow:tensorflow-lite-gpu:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\3aafcd8308eed652814acc2333525e8c\transformed\tensorflow-lite-gpu-2.11.0\AndroidManifest.xml:7:5-8:41
+MERGED from [org.tensorflow:tensorflow-lite-gpu:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\3aafcd8308eed652814acc2333525e8c\transformed\tensorflow-lite-gpu-2.11.0\AndroidManifest.xml:7:5-8:41
 MERGED from [com.getkeepsafe.relinker:relinker:1.4.5] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f7e682816e13c470ac8c0663f0de1c08\transformed\relinker-1.4.5\AndroidManifest.xml:5:5-43
 MERGED from [com.getkeepsafe.relinker:relinker:1.4.5] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\f7e682816e13c470ac8c0663f0de1c08\transformed\relinker-1.4.5\AndroidManifest.xml:5:5-43
+MERGED from [org.tensorflow:tensorflow-lite-api:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\e7f64ee3bc4b472b1a56acf095b6563a\transformed\tensorflow-lite-api-2.11.0\AndroidManifest.xml:7:5-8:41
+MERGED from [org.tensorflow:tensorflow-lite-api:2.11.0] C:\Users\Bruno Esteves\.gradle\caches\8.14\transforms\e7f64ee3bc4b472b1a56acf095b6563a\transformed\tensorflow-lite-api-2.11.0\AndroidManifest.xml:7:5-8:41
 	android:targetSdkVersion
 		INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
 	android:minSdkVersion
 		INJECTED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+		MERGED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+		MERGED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
+		MERGED from C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\android\app\src\debug\AndroidManifest.xml
 provider#io.flutter.plugins.imagepicker.ImagePickerFileProvider
 ADDED from [:image_picker_android] C:\Users\Bruno Esteves\Desktop\ESIT\pratica\esist\app\build\image_picker_android\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:9:9-17:20
 	android:grantUriPermissions
