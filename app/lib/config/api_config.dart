@@ -11,11 +11,11 @@ class ApiConfig {
   /// - `POST /sync/push`
   /// - `GET  /sync/pull`
   /// - `POST /records/:recordId/image`
-  static const String baseUrl = 'https://api.precision-livestock.example';
+  static const String baseUrl = 'http://192.168.137.1:3000';
 
   /// When true the app uses `MockApiClient` instead of hitting [baseUrl].
   /// Default `true` because no backend is deployed yet.
-  static const bool useMockApi = true;
+  static const bool useMockApi = false;
 
   /// Datasets requested on `GET /sync/pull` (README §Sync Flow step 2).
   static const List<String> pullDatasets = ['users', 'farms', 'cows', 'records'];

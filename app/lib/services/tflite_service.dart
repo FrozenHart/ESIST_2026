@@ -63,6 +63,20 @@ class TfliteService {
     debugPrint('[TFLITE] Inference done, out0=${output0.length}, out1=${output1.length}');
     debugPrint('[TFLITE] out0 first 10: ${output0.take(10).toList()}');
 
+    // Probe output tensor shapes to detect NHWC vs NCHW layout
+    try {
+      final out0Shape = _interpreter!.getOutputTensor(0).shape;
+      final out1Shape = _interpreter!.getOutputTensor(1).shape;
+      debugPrint('[TFLITE] Output0 shape: $out0Shape');
+      debugPrint('[TFLITE] Output1 shape: $out1Shape');
+    } catch (_) {}
+
+    // Probe output1 (prototypes): first 32 values tell us the layout.
+    // If NHWC ([1,160,160,32]), output1[0..31] = all 32 channels at pixel (0,0).
+    // If NCHW ([1,32,160,160]), output1[0..31] = first 32 pixels of channel 0.
+    final proto0 = output1.take(32).toList();
+    debugPrint('[TFLITE] out1[0..31]: $proto0');
+
     // Probe all 116 channels at anchor 0 to verify output layout
     final buf = StringBuffer();
     for (int c = 0; c < 116; c++) {

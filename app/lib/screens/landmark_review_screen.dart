@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../config/theme.dart';
@@ -16,19 +17,19 @@ const _pointLabels = {
   'chao_frente': 'Pata Dianteira',
   'anca': 'Garupa',
   'chao_tras': 'Pata Traseira',
-  'b1_inicio': 'Centro',
-  'b1_fim': 'Lombo',
+  'b1_inicio': 'Ombro',
+  'b1_fim': 'Ílio/Anca',
 };
 
 final _hardcodedLandmarks = [
-  LandmarkPoint(id: '1', x: 20, y: 30, label: 'Ref. 1', color: '#22c55e'),
-  LandmarkPoint(id: '2', x: 80, y: 30, label: 'Ref. 2', color: '#22c55e'),
-  LandmarkPoint(id: '3', x: 65, y: 35, label: 'Cernelha', color: '#f59e0b'),
-  LandmarkPoint(id: '4', x: 30, y: 35, label: 'Garupa', color: '#10b981'),
-  LandmarkPoint(id: '5', x: 70, y: 85, label: 'Pata Dianteira', color: '#3b82f6'),
-  LandmarkPoint(id: '6', x: 25, y: 85, label: 'Pata Traseira', color: '#8b5cf6'),
-  LandmarkPoint(id: '7', x: 55, y: 50, label: 'Centro', color: '#ef4444'),
-  LandmarkPoint(id: '8', x: 40, y: 40, label: 'Lombo', color: '#06b6d4'),
+  LandmarkPoint(id: 'ref1', x: 20, y: 30, label: 'Ref. 1', color: '#22c55e'),
+  LandmarkPoint(id: 'ref2', x: 80, y: 30, label: 'Ref. 2', color: '#22c55e'),
+  LandmarkPoint(id: 'cernelha', x: 65, y: 35, label: 'Cernelha', color: '#f59e0b'),
+  LandmarkPoint(id: 'anca', x: 30, y: 35, label: 'Garupa', color: '#10b981'),
+  LandmarkPoint(id: 'chao_frente', x: 70, y: 85, label: 'Pata Dianteira', color: '#3b82f6'),
+  LandmarkPoint(id: 'chao_tras', x: 25, y: 85, label: 'Pata Traseira', color: '#8b5cf6'),
+  LandmarkPoint(id: 'b1_inicio', x: 55, y: 50, label: 'Ombro', color: '#ef4444'),
+  LandmarkPoint(id: 'b1_fim', x: 40, y: 40, label: 'Ílio/Anca', color: '#06b6d4'),
 ];
 
 Color _parseHex(String hex) {
@@ -81,7 +82,7 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
         final label = _pointLabels[pt.id] ?? pt.id;
         final color = colorPalette[e.key % colorPalette.length];
         return LandmarkPoint(
-          id: '${e.key + 1}',
+          id: pt.id,
           x: pt.x,
           y: pt.y,
           label: label,
@@ -100,6 +101,14 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
     final args = ModalRoute.of(context)!.settings.arguments as Map;
     final animalId = args['animalId'] as String;
     final imageData = args['imageData'] as String;
+
+    // Debug: final state before save
+    final buf = StringBuffer('[REVIEW] SAVE:');
+    for (final lm in _landmarks) {
+      buf.write(' ${lm.id}=(${lm.x.toStringAsFixed(1)}, ${lm.y.toStringAsFixed(1)})');
+    }
+    debugPrint(buf.toString());
+    debugPrint('[REVIEW] SAVE: a1=${_a1Cm?.toStringAsFixed(1)} a2=${_a2Cm?.toStringAsFixed(1)} b1=${_b1Cm?.toStringAsFixed(1)}');
 
     final capture = Capture(
       id: 'capture-${DateTime.now().millisecondsSinceEpoch}',
@@ -127,6 +136,60 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
     });
   }
 
+  void _recalculateMeasurements() {
+    LandmarkPoint? byLabel(String label) {
+      try {
+        return _landmarks.firstWhere((p) => p.label == label);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    final ref1 = byLabel('Ref. 1');
+    final ref2 = byLabel('Ref. 2');
+    final cernelha = byLabel('Cernelha');
+    final chaoFrente = byLabel('Pata Dianteira');
+    final anca = byLabel('Garupa');
+    final chaoTras = byLabel('Pata Traseira');
+    final b1Inicio = byLabel('Ombro');
+    final b1Fim = byLabel('Ílio/Anca');
+
+    if (ref1 == null || ref2 == null) return;
+
+    final refPx = _dist(ref1, ref2);
+    if (refPx <= 0) return;
+
+    const refCm = 100.0;
+    final pixelsPerCm = refPx / refCm;
+
+    setState(() {
+      if (cernelha != null && chaoFrente != null) {
+        _a1Cm = _dist(cernelha, chaoFrente) / pixelsPerCm;
+      }
+      if (anca != null && chaoTras != null) {
+        _a2Cm = _dist(anca, chaoTras) / pixelsPerCm;
+      }
+      if (b1Inicio != null && b1Fim != null) {
+        _b1Cm = _dist(b1Inicio, b1Fim) / pixelsPerCm;
+      }
+    });
+
+    // Debug: dump all current point positions + recalculated measurements
+    final buf = StringBuffer('[REVIEW] points:');
+    for (final lm in _landmarks) {
+      buf.write(' ${lm.id}=(${lm.x.toStringAsFixed(1)}, ${lm.y.toStringAsFixed(1)})');
+    }
+    debugPrint(buf.toString());
+    debugPrint('[REVIEW] a1=${_a1Cm?.toStringAsFixed(1)} a2=${_a2Cm?.toStringAsFixed(1)} b1=${_b1Cm?.toStringAsFixed(1)}');
+    debugPrint('[REVIEW] ref dist=${refPx.toStringAsFixed(1)} ppc=${pixelsPerCm.toStringAsFixed(2)}');
+  }
+
+  double _dist(LandmarkPoint a, LandmarkPoint b) {
+    final dx = a.x - b.x;
+    final dy = a.y - b.y;
+    return math.sqrt(dx * dx + dy * dy);
+  }
+
   void _onTapImage(TapUpDetails details) {
     if (_editingPointIndex == null) {
       // In read-only mode, tapping the background closes any open popup
@@ -150,9 +213,14 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
     final x = (transformed.dx / box.size.width * 100).clamp(0.0, 100.0);
     final y = (transformed.dy / box.size.height * 100).clamp(0.0, 100.0);
 
+    final old = _landmarks[_editingPointIndex!];
+    debugPrint('[REVIEW] tap-moved ${old.id}: (${old.x.toStringAsFixed(1)}, ${old.y.toStringAsFixed(1)}) → '
+        '(${x.toStringAsFixed(1)}, ${y.toStringAsFixed(1)})');
+
     setState(() {
       _landmarks[_editingPointIndex!] = _landmarks[_editingPointIndex!].copyWith(x: x, y: y);
     });
+    _recalculateMeasurements();
   }
 
   @override
@@ -326,7 +394,11 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
         // Active dot is draggable
         childWidget = GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onPanStart: (_) => setState(() => _isDragging = true),
+          onPanStart: (_) {
+            setState(() => _isDragging = true);
+            final lm = _landmarks[i];
+            debugPrint('[REVIEW] drag-start ${lm.id} at (${lm.x.toStringAsFixed(1)}, ${lm.y.toStringAsFixed(1)})');
+          },
           onPanUpdate: (d) {
             setState(() {
               final dx = (d.delta.dx / constraints.maxWidth) * 100;
@@ -336,8 +408,13 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
                 y: (_landmarks[i].y + dy).clamp(0.0, 100.0),
               );
             });
+            _recalculateMeasurements();
           },
-          onPanEnd: (_) => setState(() => _isDragging = false),
+          onPanEnd: (_) {
+            setState(() => _isDragging = false);
+            final lm = _landmarks[i];
+            debugPrint('[REVIEW] drag-end ${lm.id} at (${lm.x.toStringAsFixed(1)}, ${lm.y.toStringAsFixed(1)})');
+          },
           child: Padding(padding: EdgeInsets.all(padding), child: dotWidget),
         );
       } else if (_editingPointIndex == null) {
@@ -425,10 +502,10 @@ class _LandmarkReviewScreenState extends State<LandmarkReviewScreen> {
         child: hasMeasures
             ? Row(children: [
                 if (_a1Cm != null)
-                  Expanded(child: _estItem('A1 (Alt. Garupa)', '${_a1Cm!.toStringAsFixed(1)} cm', isDark ? AppTheme.blue400 : AppTheme.blue600, isDark)),
+                  Expanded(child: _estItem('A1 (Alt. Cernelha)', '${_a1Cm!.toStringAsFixed(1)} cm', isDark ? AppTheme.blue400 : AppTheme.blue600, isDark)),
                 if (_a1Cm != null && _a2Cm != null) const SizedBox(width: 8),
                 if (_a2Cm != null)
-                  Expanded(child: _estItem('A2 (Alt. Cernelha)', '${_a2Cm!.toStringAsFixed(1)} cm', isDark ? AppTheme.green400 : AppTheme.green600, isDark)),
+                  Expanded(child: _estItem('A2 (Alt. Garupa)', '${_a2Cm!.toStringAsFixed(1)} cm', isDark ? AppTheme.green400 : AppTheme.green600, isDark)),
                 if (_a2Cm != null && _b1Cm != null) const SizedBox(width: 8),
                 if (_b1Cm != null)
                   Expanded(child: _estItem('B1 (Comp. Corpo)', '${_b1Cm!.toStringAsFixed(1)} cm', isDark ? AppTheme.red500 : AppTheme.red600, isDark)),

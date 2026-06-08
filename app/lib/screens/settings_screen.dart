@@ -59,6 +59,47 @@ class SettingsScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text('A app sincroniza automaticamente com a cloud. Pode forçar uma sincronização agora.', style: TextStyle(fontSize: 14, color: isDark ? const Color(0xFFD4D4D8) : AppTheme.lightTextSecondary)),
                   const SizedBox(height: 16),
+                  // Connection status indicator
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: !cp.lastSyncOk
+                          ? AppTheme.red500.withValues(alpha: 0.1)
+                          : (isDark ? AppTheme.darkInputBg : const Color(0xFFEFF6FF)),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: !cp.lastSyncOk
+                            ? AppTheme.red500.withValues(alpha: 0.5)
+                            : (isDark ? AppTheme.darkCardBorder : const Color(0xFFBFDBFE)),
+                        width: 2,
+                      ),
+                    ),
+                    child: Row(children: [
+                      Icon(
+                        cp.lastSyncOk ? Icons.cloud_done : Icons.cloud_off,
+                        size: 22,
+                        color: cp.lastSyncOk ? AppTheme.green500 : AppTheme.red500,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          cp.lastSyncOk
+                              ? (cp.lastSyncAt > 0
+                                  ? 'Cloud acessível (última sincronização OK)'
+                                  : 'Cloud acessível')
+                              : 'Cloud indisponível',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            color: cp.lastSyncOk
+                                ? (isDark ? AppTheme.green400 : AppTheme.green600)
+                                : AppTheme.red500,
+                          ),
+                        ),
+                      ),
+                    ]),
+                  ),
+                  const SizedBox(height: 16),
                   GestureDetector(
                     onTap: cp.isSyncing ? null : () => _syncNow(context),
                     child: Opacity(

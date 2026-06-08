@@ -8,6 +8,8 @@ class SyncStatusCard extends StatelessWidget {
   final int pendingCount;
   final bool isSyncing;
   final int lastSyncAt;
+  final bool lastSyncOk;
+  final String? lastSyncError;
   final VoidCallback? onTap;
 
   const SyncStatusCard({
@@ -15,6 +17,8 @@ class SyncStatusCard extends StatelessWidget {
     required this.pendingCount,
     this.isSyncing = false,
     this.lastSyncAt = 0,
+    this.lastSyncOk = true,
+    this.lastSyncError,
     this.onTap,
   });
 
@@ -22,10 +26,13 @@ class SyncStatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final hasPending = pendingCount > 0;
+    final cloudFailed = !hasPending && !lastSyncOk;
 
-    final statusColor = hasPending
-        ? (isDark ? AppTheme.darkPrimary : AppTheme.orange500)
-        : (isDark ? AppTheme.green400 : AppTheme.green500);
+    final statusColor = cloudFailed
+        ? AppTheme.red500
+        : hasPending
+            ? (isDark ? AppTheme.darkPrimary : AppTheme.orange500)
+            : (isDark ? AppTheme.green400 : AppTheme.green500);
 
     final String title;
     final String subtitle;
@@ -35,6 +42,9 @@ class SyncStatusCard extends StatelessWidget {
     } else if (hasPending) {
       title = 'Sincronização Pendente';
       subtitle = 'A aguardar rede ($pendingCount itens)';
+    } else if (cloudFailed) {
+      title = 'Cloud Indisponível';
+      subtitle = '';
     } else {
       title = 'Cloud Sincronizada';
       subtitle = lastSyncAt > 0
@@ -71,14 +81,16 @@ class SyncStatusCard extends StatelessWidget {
                       color: statusColor,
                     ),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
+                  if (subtitle.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
+                      ),
                     ),
-                  ),
+                  ],
                 ],
               ),
             ),

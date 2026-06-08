@@ -72,20 +72,7 @@ class _CameraCaptureScreenState extends State<CameraCaptureScreen> {
         return;
       }
 
-      // 3. Rotate portrait images to landscape before heuristics
-      final origW = imgW;
-      final origH = imgH;
-      if (imgH > imgW) {
-        debugPrint('[CAMERA] Rotating 90° to landscape for heuristics...');
-        rgba = _rotateRgba90(rgba, imgW, imgH);
-        maskBytes = _rotateMask90(maskBytes, imgW, imgH);
-        final temp = imgW;
-        imgW = imgH;
-        imgH = temp;
-        debugPrint('[CAMERA] Rotated dims: ${imgW}x$imgH');
-      }
-
-      // 4. Reference point detection (green ruler first, fallback laser)
+      // 3. Reference point detection (green ruler first, fallback laser)
       debugPrint('[CAMERA] Detecting green ruler points...');
       var refs = proc.detectGreenRulerPoints(rgba, imgW, imgH);
       bool isRuler = refs.length >= 2;
@@ -101,41 +88,44 @@ class _CameraCaptureScreenState extends State<CameraCaptureScreen> {
       final anat = proc.detectAnatomicalPoints(maskBytes, imgW, imgH);
       debugPrint('[CAMERA] Anatomical keys found: ${anat.keys}');
 
-      // 6. Convert landscape points back to portrait for all distance calculations
-      //    90° CW rotation: portrait (px,py) → landscape (origH-1-py, px)
-      //    Reverse: landscape (lx,ly) → portrait (ly, origH-1-lx)
-      (double, double) toPortrait(double lx, double ly) {
-        if (origW == imgW && origH == imgH) return (lx, ly); // already landscape
-        return (ly, (origH - 1) - lx);
-      }
-
-      final refsP = refs.map((r) => toPortrait(r.$1, r.$2)).toList();
-      final anatP = anat.map((key, value) => MapEntry(key, toPortrait(value.$1, value.$2)));
-
-      // 7. Measurements (in portrait coordinate space)
+      // 4. Measurements
       final measurements = refs.length >= 2
-          ? proc.calculateMeasurements(refsP, anatP, isRuler)
+          ? proc.calculateMeasurements(refs, anat, isRuler)
           : const Measurements(a1Cm: 0, a2Cm: 0, b1Cm: 0);
       debugPrint('[CAMERA] Measurements: a1=${measurements.a1Cm}, a2=${measurements.a2Cm}, b1=${measurements.b1Cm}');
 
-      // 8. Build point list in portrait coordinate space
+      // Coordinate dump for Python comparison
+      debugPrint('[COORDS] img=${imgW}x$imgH');
+      for (int i = 0; i < refs.length && i < 2; i++) {
+        final (x, y) = refs[i];
+        debugPrint('[COORDS] ref${i+1}=(${x.toStringAsFixed(1)}, ${y.toStringAsFixed(1)})');
+      }
+      for (final key in ['cernelha', 'chao_frente', 'anca', 'chao_tras', 'b1_inicio', 'b1_fim']) {
+        final pt = anat[key];
+        if (pt != null) {
+          final (x, y) = pt;
+          debugPrint('[COORDS] $key=(${x.toStringAsFixed(1)}, ${y.toStringAsFixed(1)})');
+        }
+      }
+
+      // 5. Build point list in original image space
       final points = <AnalyzedPoint>[];
-      for (int i = 0; i < refsP.length && i < 2; i++) {
-        final (px, py) = refsP[i];
+      for (int i = 0; i < refs.length && i < 2; i++) {
+        final (px, py) = refs[i];
         points.add(AnalyzedPoint(
           id: i == 0 ? 'ref1' : 'ref2',
-          x: px / origW * 100,
-          y: py / origH * 100,
+          x: px / imgW * 100,
+          y: py / imgH * 100,
         ));
       }
       for (final key in ['cernelha', 'chao_frente', 'anca', 'chao_tras', 'b1_inicio', 'b1_fim']) {
-        final pt = anatP[key];
+        final pt = anat[key];
         if (pt != null) {
           final (px, py) = pt;
           points.add(AnalyzedPoint(
             id: key,
-            x: px / origW * 100,
-            y: py / origH * 100,
+            x: px / imgW * 100,
+            y: py / imgH * 100,
           ));
         }
       }
@@ -149,7 +139,7 @@ class _CameraCaptureScreenState extends State<CameraCaptureScreen> {
         'analysisResult': AnalysisResult(
           points: points,
           measurements: measurements,
-          imageSize: [origW, origH],
+          imageSize: [imgW, imgH],
         ),
       });
     } catch (e, stack) {
@@ -181,35 +171,6 @@ class _CameraCaptureScreenState extends State<CameraCaptureScreen> {
   static Future<Uint8List> _imageToRgba(ui.Image image) async {
     final byteData = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
     return byteData!.buffer.asUint8List();
-  }
-
-  // Rotate RGBA bytes 90° clockwise (portrait → landscape)
-  static Uint8List _rotateRgba90(Uint8List src, int w, int h) {
-    final dst = Uint8List(w * h * 4);
-    for (int y = 0; y < h; y++) {
-      for (int x = 0; x < w; x++) {
-        final si = (y * w + x) * 4;
-        final di = (x * h + (h - 1 - y)) * 4;
-        dst[di] = src[si];
-        dst[di + 1] = src[si + 1];
-        dst[di + 2] = src[si + 2];
-        dst[di + 3] = src[si + 3];
-      }
-    }
-    return dst;
-  }
-
-  // Rotate binary mask bytes 90° clockwise (portrait → landscape)
-  // Verified: pixel (x,y) in src → (h-1-y, x) in dst. No shear.
-  static Uint8List _rotateMask90(Uint8List src, int w, int h) {
-    final dst = Uint8List(w * h);
-    for (int y = 0; y < h; y++) {
-      for (int x = 0; x < w; x++) {
-        dst[x * h + (h - 1 - y)] = src[y * w + x];
-      }
-    }
-    debugPrint('[ROTATE] mask ${w}x$h → ${h}x$w, non-zero in: ${src.where((b) => b > 0).length} out: ${dst.where((b) => b > 0).length}');
-    return dst;
   }
 
   Future<void> _handleCapture() async {

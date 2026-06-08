@@ -43,15 +43,11 @@ Future<void> main() async {
   // Bring any data saved by the pre-SQLite app into the new tables (runs once).
   await migrateLegacyPrefs(database.db, storage);
 
-  // Seed with realistic data when launched with `--dart-define=seed=true`
-  // Runs at most once — guarded by a SharedPreferences flag.
-  const seedEnabled = bool.fromEnvironment('seed', defaultValue: false);
-  if (seedEnabled) {
-    final seeded = storage.prefs.getBool('db_seeded') ?? false;
-    if (!seeded) {
-      await DatabaseSeeder.seed(database.db, storage);
-      await storage.prefs.setBool('db_seeded', true);
-    }
+  // Seed with realistic data on first launch (empty users table = fresh install).
+  final existingUsers = await database.db.query('users', limit: 1);
+  if (existingUsers.isEmpty) {
+    await DatabaseSeeder.seed(database.db, storage);
+    await storage.prefs.setBool('db_seeded', true);
   }
 
   final db = database.db;

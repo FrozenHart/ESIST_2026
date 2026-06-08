@@ -89,6 +89,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 pendingCount: cp.pendingSyncCount,
                 isSyncing: cp.isSyncing,
                 lastSyncAt: cp.lastSyncAt,
+                lastSyncOk: cp.lastSyncOk,
+                lastSyncError: cp.lastSyncError,
                 onTap: () => cp.syncAll(),
               ),
             ],

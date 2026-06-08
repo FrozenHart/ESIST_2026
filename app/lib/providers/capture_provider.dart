@@ -13,14 +13,36 @@ class CaptureProvider extends ChangeNotifier {
   List<Capture> _captures = [];
   bool _syncing = false;
   int _lastSyncAt = 0;
+  SyncResult? _lastSyncResult;
+  Timer? _retryTimer;
 
   CaptureProvider(this._records, this._sync) {
     load();
+    _startAutoRetry();
+  }
+
+  void _startAutoRetry() {
+    _retryTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (!_syncing) syncAll();
+    });
+  }
+
+  @override
+  void dispose() {
+    _retryTimer?.cancel();
+    super.dispose();
   }
 
   List<Capture> get captures => List.unmodifiable(_captures);
   bool get isSyncing => _syncing;
   int get lastSyncAt => _lastSyncAt;
+  bool get lastSyncOk => _lastSyncResult?.ok ?? true;
+  String? get lastSyncError {
+    final err = _lastSyncResult?.error;
+    if (err == null) return null;
+    return err is Exception ? err.toString().replaceFirst('Exception: ', '') : err.toString();
+  }
+
   int get pendingSyncCount => _captures.where((c) => !c.synced).length;
 
   List<Capture> get todaysCaptures {
@@ -53,6 +75,7 @@ class CaptureProvider extends ChangeNotifier {
     _syncing = true;
     notifyListeners();
     final result = await _sync.sync();
+    _lastSyncResult = result;
     if (result.ok) _lastSyncAt = DateTime.now().millisecondsSinceEpoch;
     await load();
     _syncing = false;
